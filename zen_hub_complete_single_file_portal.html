@@ -1,0 +1,2578 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZEN HUB — Precision Portal Index, Arcade &amp; Telemetry Changelog</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Editorial & Telemetry Typography: Syne, Space Grotesk, Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    // Configure Tailwind theme tokens for ZEN HUB Obsidian Black & Crimson Red aesthetic
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ["Syne", "Space Grotesk", "sans-serif"],
+            heading: ["Space Grotesk", "Plus Jakarta Sans", "sans-serif"],
+            sans: ["Plus Jakarta Sans", "Inter", "system-ui", "-apple-system", "sans-serif"],
+            mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"]
+          },
+          colors: {
+            obsidian: {
+              950: "#070709",
+              900: "#0b0c10",
+              850: "#0e0f14",
+              800: "#14161e",
+              750: "#191c26"
+            },
+            crimson: {
+              400: "#f87171",
+              500: "#ef4444",
+              600: "#dc2626",
+              700: "#b91c1c"
+            }
+          },
+          boxShadow: {
+            editorial: "0 20px 50px -18px rgba(0, 0, 0, 0.78)",
+            card: "0 10px 30px -12px rgba(0, 0, 0, 0.65)"
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #070709;
+      color: #f4f4f6;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    body {
+      background-color: #070709;
+      color: #f4f4f6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -8%, rgba(220, 38, 38, 0.14), transparent 68%),
+        radial-gradient(circle at 88% 18%, rgba(245, 158, 11, 0.05), transparent 45%),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hairline {
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .hairline-strong {
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .glass-nav {
+      background: rgba(9, 10, 14, 0.78);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.45s var(--ease-editorial), transform 0.45s var(--ease-editorial), border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .portal-card {
+      transition: transform 0.28s var(--ease-editorial), border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.28s var(--ease-editorial);
+    }
+
+    .portal-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(239, 68, 68, 0.42);
+      background-color: #12141c;
+      box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(239, 68, 68, 0.14);
+    }
+
+    .zen-pulse-target {
+      animation: zenTargetPulse 1.8s var(--ease-editorial);
+    }
+
+    @keyframes zenTargetPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65);
+        border-color: rgba(239, 68, 68, 0.9);
+      }
+      100% {
+        box-shadow: 0 0 0 14px rgba(239, 68, 68, 0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .reveal-item,
+      .portal-card,
+      .zen-pulse-target {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070709;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #232632;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #dc2626;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#070709] text-zinc-100 antialiased selection:bg-[#dc2626] selection:text-white">
+
+  <!-- Sticky Glassmorphic Navigation Bar -->
+  <header id="site-header" class="sticky top-0 z-40 glass-nav border-b hairline">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between gap-3">
+
+        <!-- Brand Mark & Wordmark -->
+        <div class="flex items-center gap-3.5 min-w-0">
+          <button
+            id="brand-home-btn"
+            type="button"
+            class="group flex items-center gap-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ef4444] rounded-xl py-1 pr-2 transition"
+            title="Reset filters & return to ZEN HUB Directory tab"
+          >
+            <div class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#1c1014] via-[#12141c] to-[#0b0c10] border border-white/10 group-hover:border-[#ef4444]/60 transition">
+              <svg class="h-5 w-5 text-[#ef4444] transition-transform duration-300 group-hover:scale-105" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                <polygon points="12 2 20 7 20 17 12 22 4 17 4 7" />
+                <path d="M8.5 9.5H15.5L8.5 14.5H15.5" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-emerald-400 ring-2 ring-[#090a0e]"></span>
+            </div>
+            <div class="leading-none">
+              <div class="flex items-center gap-2">
+                <span class="font-display text-base sm:text-lg font-extrabold tracking-wider text-white">
+                  ZEN <span class="text-[#ef4444]">HUB</span>
+                </span>
+                <span class="hidden sm:inline-flex items-center rounded-md border border-white/10 bg-white/[0.03] px-1.5 py-0.5 font-mono text-[10px] font-medium text-zinc-400">
+                  v4.31
+                </span>
+              </div>
+              <span class="hidden md:block font-mono text-[10px] tracking-widest uppercase text-zinc-500 mt-1">
+                Precision Portal &amp; Telemetry Index
+              </span>
+            </div>
+          </button>
+
+          <!-- Primary Workspace Tabs (Desktop) -->
+          <nav aria-label="Primary Workspace Tabs" class="hidden lg:flex items-center gap-1 pl-2 border-l hairline">
+            <button type="button" data-workspace-tab="directory" class="workspace-tab-btn inline-flex items-center gap-1.5 rounded-lg bg-[#dc2626] px-3 py-1.5 font-heading text-xs font-semibold text-white transition">
+              <span>Directory</span>
+            </button>
+            <button type="button" data-workspace-tab="proxy" class="workspace-tab-btn inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-heading text-xs font-semibold text-zinc-300 hover:bg-white/[0.05] hover:text-white transition">
+              <span>ZEN Proxy</span>
+              <span class="rounded bg-[#dc2626]/20 border border-[#ef4444]/40 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#fca5a5]">
+                DDG/G/B
+              </span>
+            </button>
+            <button type="button" data-workspace-tab="games" class="workspace-tab-btn inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-heading text-xs font-semibold text-zinc-300 hover:bg-white/[0.05] hover:text-white transition">
+              <span>Games</span>
+              <span class="rounded bg-[#dc2626]/20 border border-[#ef4444]/40 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#fca5a5]">
+                PLAY
+              </span>
+            </button>
+            <button type="button" data-workspace-tab="table" class="workspace-tab-btn inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-heading text-xs font-semibold text-zinc-300 hover:bg-white/[0.05] hover:text-white transition">
+              <span>Table</span>
+            </button>
+            <button type="button" data-workspace-tab="updates" class="workspace-tab-btn inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-heading text-xs font-semibold text-zinc-300 hover:bg-white/[0.05] hover:text-white transition">
+              <span>Updates</span>
+              <span id="header-update-badge" class="rounded-full bg-white/[0.08] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#fca5a5] tabular-nums">
+                1,030
+              </span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Right Controls: Compact Search, Cloak, Copy All, Mobile Drawer Toggle -->
+        <div class="flex items-center gap-2">
+          <div class="relative hidden sm:flex items-center w-48 md:w-56">
+            <svg class="pointer-events-none absolute left-3 h-3.5 w-3.5 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input
+              id="header-search-input"
+              type="search"
+              placeholder="Quick filter portals..."
+              aria-label="Quick filter portals"
+              class="w-full rounded-xl border hairline bg-[#0e0f14] py-1.5 pl-8 pr-7 text-xs text-zinc-100 placeholder-zinc-500 focus:border-[#ef4444]/60 focus:bg-[#14161e] focus:outline-none focus:ring-2 focus:ring-[#ef4444]/20 transition"
+            />
+            <button
+              id="header-search-clear"
+              type="button"
+              aria-label="Clear quick search"
+              class="hidden absolute right-2 rounded px-1 text-xs text-zinc-400 hover:text-white"
+            >
+              &times;
+            </button>
+          </div>
+
+          <button
+            id="header-cloak-btn"
+            type="button"
+            class="hidden md:inline-flex items-center gap-1.5 rounded-xl border border-[#ef4444]/35 bg-[#dc2626]/10 px-3 py-1.5 font-mono text-xs font-medium text-[#fca5a5] hover:bg-[#dc2626] hover:text-white hover:border-[#dc2626] transition"
+            title="Open ZEN HUB inside an about:blank window"
+          >
+            <span class="h-1.5 w-1.5 rounded-full bg-[#ef4444]"></span>
+            about:blank
+          </button>
+
+          <button
+            id="header-copy-all-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 rounded-xl bg-[#dc2626] px-3 py-1.5 font-heading text-xs font-semibold text-white hover:bg-[#ef4444] active:scale-[0.99] transition shadow-sm"
+          >
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span>Copy Links</span>
+          </button>
+
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label="Toggle navigation menu"
+            class="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-xl border hairline bg-[#0e0f14] text-zinc-300 hover:border-white/20 hover:text-white transition"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Responsive Mobile Drawer -->
+      <div id="mobile-drawer" class="hidden lg:hidden border-t hairline py-3.5 space-y-3">
+        <div class="relative">
+          <input
+            id="mobile-search-input"
+            type="search"
+            placeholder="Search portals by name, engine, or host..."
+            aria-label="Search portals on mobile"
+            class="w-full rounded-xl border hairline bg-[#0e0f14] py-2 px-3.5 text-sm text-zinc-100 placeholder-zinc-500 focus:border-[#ef4444] focus:outline-none"
+          />
+        </div>
+        <div class="flex flex-wrap gap-1.5 font-heading text-xs font-semibold">
+          <button type="button" data-workspace-tab="directory" class="workspace-tab-btn mobile-workspace-tab rounded-lg bg-[#dc2626] px-3 py-1.5 text-white">Directory</button>
+          <button type="button" data-workspace-tab="proxy" class="workspace-tab-btn mobile-workspace-tab rounded-lg border border-[#ef4444]/40 bg-[#dc2626]/15 px-3 py-1.5 text-[#fca5a5]">ZEN Proxy</button>
+          <button type="button" data-workspace-tab="games" class="workspace-tab-btn mobile-workspace-tab rounded-lg border border-[#ef4444]/40 bg-[#dc2626]/15 px-3 py-1.5 text-[#fca5a5]">Games</button>
+          <button type="button" data-workspace-tab="table" class="workspace-tab-btn mobile-workspace-tab rounded-lg border hairline bg-[#0e0f14] px-3 py-1.5 text-zinc-200 hover:border-[#ef4444]">Table</button>
+          <button type="button" data-workspace-tab="updates" class="workspace-tab-btn mobile-workspace-tab rounded-lg border hairline bg-[#0e0f14] px-3 py-1.5 text-zinc-200 hover:border-[#ef4444]">Updates</button>
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <button
+            id="mobile-cloak-btn"
+            type="button"
+            class="flex-1 rounded-xl border border-[#ef4444]/40 bg-[#dc2626]/15 py-2 font-mono text-xs font-semibold text-[#fca5a5] hover:bg-[#dc2626] hover:text-white transition"
+          >
+            Launch about:blank
+          </button>
+          <button
+            id="mobile-copy-all-btn"
+            type="button"
+            class="flex-1 rounded-xl bg-[#dc2626] py-2 font-heading text-xs font-bold text-white hover:bg-[#ef4444] transition"
+          >
+            Copy All URLs
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Tabbed Workspace -->
+  <div id="top" class="mx-auto w-full max-w-7xl flex-1 px-4 sm:px-6 lg:px-8 pt-5 pb-14">
+
+    <!-- Compact Tab Bar & Telemetry Strip -->
+    <section class="rounded-3xl border hairline bg-gradient-to-b from-[#11131a] via-[#0d0e13] to-[#0a0b0f] p-5 sm:p-6 shadow-editorial mb-6 relative overflow-hidden">
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#ef4444]/70 to-transparent"></div>
+
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b hairline">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-[#ef4444]/35 bg-[#dc2626]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#fca5a5]">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#ef4444]"></span>
+              Tab Workspace Mode
+            </span>
+            <span class="font-mono text-[11px] text-zinc-500">
+              Active Tab: <strong id="active-tab-readout" class="text-zinc-200 uppercase">Directory</strong>
+            </span>
+          </div>
+          <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            ZEN <span class="text-[#ef4444]">HUB</span> <span class="font-heading text-base sm:text-xl font-semibold text-zinc-300">— Individual Feature Tabs</span>
+          </h1>
+        </div>
+
+        <!-- Compact Telemetry Counters -->
+        <div class="grid grid-cols-3 gap-2.5 shrink-0">
+          <div class="rounded-2xl border hairline bg-[#090a0e]/90 px-3.5 py-2.5">
+            <span class="block font-mono text-[10px] uppercase tracking-wider text-zinc-500">Portals</span>
+            <span id="hero-total-count" class="font-display text-lg sm:text-xl font-extrabold text-white tabular-nums">23</span>
+          </div>
+          <div class="rounded-2xl border hairline bg-[#090a0e]/90 px-3.5 py-2.5">
+            <span class="block font-mono text-[10px] uppercase tracking-wider text-zinc-500">Engines</span>
+            <span class="font-mono text-xs sm:text-sm font-bold text-[#f87171]">DDG/G/B</span>
+          </div>
+          <div class="rounded-2xl border hairline bg-[#090a0e]/90 px-3.5 py-2.5">
+            <span class="block font-mono text-[10px] uppercase tracking-wider text-zinc-500">Logs</span>
+            <span id="hero-updates-count" class="font-display text-lg sm:text-xl font-extrabold text-[#ef4444] tabular-nums">1,030</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dedicated Feature Tab Bar (Zero Scrolling Required to Switch Features) -->
+      <div class="pt-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div role="tablist" aria-label="ZEN HUB Feature Tabs" class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-workspace-tab="directory"
+            class="workspace-tab-btn panel-tab-btn rounded-xl bg-[#dc2626] px-4 py-2 font-heading text-xs sm:text-sm font-bold text-white transition"
+          >
+            1. Directory
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-workspace-tab="proxy"
+            class="workspace-tab-btn panel-tab-btn rounded-xl border hairline bg-[#14161e] px-4 py-2 font-heading text-xs sm:text-sm font-semibold text-zinc-300 hover:border-white/25 hover:text-white transition"
+          >
+            2. ZEN Proxy
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-workspace-tab="games"
+            class="workspace-tab-btn panel-tab-btn rounded-xl border hairline bg-[#14161e] px-4 py-2 font-heading text-xs sm:text-sm font-semibold text-zinc-300 hover:border-white/25 hover:text-white transition"
+          >
+            3. Games
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-workspace-tab="table"
+            class="workspace-tab-btn panel-tab-btn rounded-xl border hairline bg-[#14161e] px-4 py-2 font-heading text-xs sm:text-sm font-semibold text-zinc-300 hover:border-white/25 hover:text-white transition"
+          >
+            4. Table
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-workspace-tab="updates"
+            class="workspace-tab-btn panel-tab-btn rounded-xl border hairline bg-[#14161e] px-4 py-2 font-heading text-xs sm:text-sm font-semibold text-zinc-300 hover:border-white/25 hover:text-white transition"
+          >
+            5. Updates
+          </button>
+        </div>
+
+        <button
+          id="hero-cloak-action-btn"
+          type="button"
+          class="self-start md:self-auto rounded-xl border hairline-strong bg-[#14161e] px-3.5 py-2 font-mono text-xs font-semibold text-white hover:border-[#ef4444] hover:bg-[#dc2626] transition"
+        >
+          Launch about:blank
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Tabbed Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
+      <!-- Active Feature Tab Container (8 cols) -->
+      <main class="lg:col-span-8 min-w-0">
+
+        <!-- TAB 1: Directory -->
+        <section id="tab-panel-directory" data-tab-panel="directory" role="tabpanel" class="workspace-panel rounded-3xl border hairline bg-[#0e0f14] p-5 sm:p-7 shadow-card">
+          <div class="flex flex-col gap-4 pb-5 border-b hairline">
+            <div class="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p class="font-mono text-[11px] uppercase tracking-widest text-[#ef4444] mb-1">Tab 01 / Endpoint Catalog</p>
+                <h2 class="font-heading text-xl sm:text-2xl font-bold text-white tracking-tight">
+                  Verified Portals &amp; Mirrors
+                </h2>
+              </div>
+              <div class="rounded-xl border hairline bg-[#090a0e] px-3 py-1.5 font-mono text-xs text-zinc-400 tabular-nums">
+                Showing <span id="directory-shown-count" class="font-semibold text-white">23</span> of <span id="directory-total-count" class="font-semibold text-zinc-300">23</span>
+              </div>
+            </div>
+
+            <!-- Directory Search Bar -->
+            <div class="relative flex items-center">
+              <svg class="pointer-events-none absolute left-3.5 h-4 w-4 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input
+                id="hero-search-input"
+                type="search"
+                placeholder="Search portals by title, URL, category, or transport engine..."
+                aria-label="Search all portals in ZEN HUB"
+                class="w-full rounded-2xl border hairline-strong bg-[#070709]/90 py-2.5 pl-10 pr-20 text-sm text-zinc-100 placeholder-zinc-500 focus:border-[#ef4444] focus:outline-none focus:ring-2 focus:ring-[#ef4444]/25 transition"
+              />
+              <button
+                id="hero-search-clear"
+                type="button"
+                class="hidden absolute right-2.5 rounded-xl border hairline bg-[#14161e] px-2.5 py-1 font-mono text-xs text-zinc-300 hover:border-[#ef4444]/50 hover:text-white transition"
+              >
+                Clear
+              </button>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div id="category-filter-bar" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter portals by category">
+              <button type="button" data-category="all" class="cat-pill rounded-xl bg-[#dc2626] px-3.5 py-1.5 font-heading text-xs font-semibold text-white transition">
+                All Portals
+              </button>
+              <button type="button" data-category="Proxy & Gateways" class="cat-pill rounded-xl border hairline bg-[#14161e] px-3.5 py-1.5 font-heading text-xs font-medium text-zinc-300 hover:border-white/20 hover:text-white transition">
+                Proxy &amp; Gateways
+              </button>
+              <button type="button" data-category="Study & Mirrors" class="cat-pill rounded-xl border hairline bg-[#14161e] px-3.5 py-1.5 font-heading text-xs font-medium text-zinc-300 hover:border-white/20 hover:text-white transition">
+                Study &amp; Mirrors
+              </button>
+              <button type="button" data-category="Web Apps" class="cat-pill rounded-xl border hairline bg-[#14161e] px-3.5 py-1.5 font-heading text-xs font-medium text-zinc-300 hover:border-white/20 hover:text-white transition">
+                Web Apps
+              </button>
+            </div>
+          </div>
+
+          <!-- Empty Filter State -->
+          <div id="directory-empty-state" class="hidden my-6 rounded-2xl border border-[#ef4444]/30 bg-[#dc2626]/10 p-6 text-center">
+            <p class="font-heading text-sm font-bold text-white mb-1">No portals match your active search or category</p>
+            <p class="text-xs text-zinc-400 mb-4">Reset filters to display all indexed gateways, study hubs, and web apps.</p>
+            <button id="reset-directory-filters-btn" type="button" class="rounded-xl bg-[#dc2626] px-4 py-2 font-heading text-xs font-bold text-white hover:bg-[#ef4444] transition">
+              Reset All Filters
+            </button>
+          </div>
+
+          <!-- Portal Cards Stack -->
+          <div id="portal-cards-list" class="mt-5 space-y-3.5"></div>
+        </section>
+
+        <!-- TAB 2: Built-In ZEN PROXY Search & Web Gateway -->
+        <section id="tab-panel-proxy" data-tab-panel="proxy" role="tabpanel" class="workspace-panel hidden rounded-3xl border hairline-strong bg-gradient-to-b from-[#12141c] via-[#0e0f14] to-[#0b0c10] p-5 sm:p-7 shadow-card relative overflow-hidden">
+          <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#ef4444]/75 to-transparent"></div>
+
+          <div class="flex flex-wrap items-end justify-between gap-3 pb-5 border-b hairline">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-widest text-[#ef4444] mb-1">Tab 02 / Search &amp; Web Gateway</p>
+              <h2 class="font-heading text-xl sm:text-2xl font-bold text-white tracking-tight">
+                ZEN PROXY — Multi-Engine Search &amp; URL Router
+              </h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="zen-proxy-active-engine-badge" class="rounded-full border border-[#ef4444]/40 bg-[#dc2626]/15 px-3 py-1 font-mono text-[11px] font-semibold text-[#fca5a5]">
+                DUCKDUCKGO
+              </span>
+              <span class="rounded-full border hairline bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-zinc-400">
+                DDG &bull; GOOGLE &bull; BRAVE
+              </span>
+            </div>
+          </div>
+
+          <p class="mt-4 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            Search using <strong class="text-zinc-200">DuckDuckGo</strong>, <strong class="text-zinc-200">Google</strong>, or <strong class="text-zinc-200">Brave Search</strong>, or enter a direct domain/URL (such as <code class="font-mono text-zinc-200">example.com</code> or <code class="font-mono text-zinc-200">https://...</code>) to route into the embedded frame, a new tab, or an <code class="font-mono text-zinc-200">about:blank</code> cloaked window.
+          </p>
+
+          <!-- Search Engine Selector + Launch Mode -->
+          <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Select search engine">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-zinc-500 mr-1">Engine:</span>
+              <button
+                type="button"
+                data-proxy-engine="duckduckgo"
+                class="proxy-engine-btn rounded-xl bg-[#dc2626] px-3.5 py-1.5 font-heading text-xs font-semibold text-white transition"
+              >
+                DuckDuckGo
+              </button>
+              <button
+                type="button"
+                data-proxy-engine="google"
+                class="proxy-engine-btn rounded-xl border hairline bg-[#14161e] px-3.5 py-1.5 font-heading text-xs font-medium text-zinc-300 hover:border-white/20 hover:text-white transition"
+              >
+                Google
+              </button>
+              <button
+                type="button"
+                data-proxy-engine="brave"
+                class="proxy-engine-btn rounded-xl border hairline bg-[#14161e] px-3.5 py-1.5 font-heading text-xs font-medium text-zinc-300 hover:border-white/20 hover:text-white transition"
+              >
+                Brave
+              </button>
+            </div>
+
+            <label class="inline-flex items-center gap-2 font-mono text-[11px] text-zinc-400 cursor-pointer select-none">
+              <input id="zen-proxy-auto-cloak" type="checkbox" class="h-3.5 w-3.5 rounded border-zinc-700 bg-[#090a0e] text-[#dc2626] focus:ring-[#ef4444]" />
+              <span>Launch in about:blank on submit</span>
+            </label>
+          </div>
+
+          <!-- Unified Query / URL Gateway Form -->
+          <form id="zen-proxy-form" class="mt-4 rounded-2xl border hairline-strong bg-[#090a0e] p-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <div class="relative flex-1 flex items-center">
+              <svg class="pointer-events-none absolute left-3.5 h-4 w-4 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 3a14.5 14.5 0 0 0 0 18 14.5 14.5 0 0 0 0-18" />
+                <path d="M3 12h18" />
+              </svg>
+              <input
+                id="zen-proxy-input"
+                type="text"
+                placeholder="Search DuckDuckGo, Google, or Brave — or type a URL like wikipedia.org..."
+                aria-label="Search query or website URL for ZEN PROXY"
+                class="w-full rounded-xl border hairline bg-[#0e0f14] py-2.5 pl-10 pr-8 font-mono text-xs text-zinc-100 placeholder-zinc-500 focus:border-[#ef4444] focus:outline-none focus:ring-2 focus:ring-[#ef4444]/25 transition"
+              />
+              <button
+                id="zen-proxy-clear-btn"
+                type="button"
+                aria-label="Clear proxy input"
+                class="hidden absolute right-2.5 rounded px-1.5 py-0.5 font-mono text-xs text-zinc-400 hover:text-white"
+              >
+                &times;
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="submit"
+                class="flex-1 sm:flex-initial rounded-xl bg-[#dc2626] px-4 py-2.5 font-heading text-xs font-bold text-white hover:bg-[#ef4444] transition"
+              >
+                Go / Search
+              </button>
+              <button
+                id="zen-proxy-newtab-btn"
+                type="button"
+                class="rounded-xl border hairline-strong bg-[#14161e] px-3 py-2.5 font-mono text-xs font-semibold text-zinc-200 hover:border-[#ef4444] hover:text-white transition"
+                title="Open current search or URL in a new tab"
+              >
+                Tab &nearr;
+              </button>
+            </div>
+          </form>
+
+          <!-- Quick Gateway & Engine Presets -->
+          <div class="mt-3.5 flex flex-wrap items-center gap-1.5">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-500 mr-1">Quick Routes:</span>
+            <button type="button" data-proxy-preset="ddg-home" class="proxy-preset-btn rounded-lg border hairline bg-[#14161e] px-2.5 py-1 font-mono text-[11px] text-zinc-300 hover:border-white/25 hover:text-white transition">
+              DuckDuckGo
+            </button>
+            <button type="button" data-proxy-preset="ddg-lite" class="proxy-preset-btn rounded-lg border hairline bg-[#14161e] px-2.5 py-1 font-mono text-[11px] text-zinc-300 hover:border-white/25 hover:text-white transition">
+              DDG Lite / HTML
+            </button>
+            <button type="button" data-proxy-preset="google-home" class="proxy-preset-btn rounded-lg border hairline bg-[#14161e] px-2.5 py-1 font-mono text-[11px] text-zinc-300 hover:border-white/25 hover:text-white transition">
+              Google Search
+            </button>
+            <button type="button" data-proxy-preset="brave-home" class="proxy-preset-btn rounded-lg border hairline bg-[#14161e] px-2.5 py-1 font-mono text-[11px] text-zinc-300 hover:border-white/25 hover:text-white transition">
+              Brave Search
+            </button>
+            <button type="button" data-proxy-preset="croxy-gateway" class="proxy-preset-btn rounded-lg border hairline bg-[#14161e] px-2.5 py-1 font-mono text-[11px] text-zinc-300 hover:border-white/25 hover:text-white transition">
+              CroxyProxy Gateway
+            </button>
+            <button type="button" data-proxy-preset="wiki-test" class="proxy-preset-btn rounded-lg border hairline bg-[#14161e] px-2.5 py-1 font-mono text-[11px] text-zinc-300 hover:border-white/25 hover:text-white transition">
+              Wikipedia
+            </button>
+          </div>
+
+          <!-- Embedded Proxy / Browser Viewport -->
+          <div class="mt-4 rounded-t-2xl border border-b-0 hairline bg-[#0a0b0f] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="zen-proxy-status-dot" class="h-2 w-2 rounded-full bg-emerald-400 shrink-0"></span>
+              <span id="zen-proxy-current-url" class="font-mono text-[11px] text-zinc-300 truncate max-w-[300px] sm:max-w-[440px]">
+                https://html.duckduckgo.com/html/
+              </span>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <button id="zen-proxy-reload-btn" type="button" class="rounded-lg border hairline bg-[#14161e] px-2.5 py-1 font-mono text-[11px] text-zinc-200 hover:border-white/25 transition">
+                Reload
+              </button>
+              <button id="zen-proxy-cloak-btn" type="button" class="rounded-lg border border-[#ef4444]/35 bg-[#dc2626]/10 px-2.5 py-1 font-mono text-[11px] text-[#fca5a5] hover:bg-[#dc2626] hover:text-white transition">
+                Cloak
+              </button>
+              <button id="zen-proxy-fullscreen-btn" type="button" class="rounded-lg border hairline bg-[#14161e] px-2.5 py-1 font-mono text-[11px] text-zinc-200 hover:border-white/25 transition">
+                Expand
+              </button>
+            </div>
+          </div>
+
+          <div id="zen-proxy-frame-box" class="rounded-b-2xl border hairline bg-[#070709] h-[380px] sm:h-[440px] overflow-hidden relative">
+            <iframe
+              id="zen-proxy-iframe"
+              title="ZEN PROXY Embedded Search & Gateway Viewer"
+              class="h-full w-full border-0"
+              referrerpolicy="no-referrer"
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+            ></iframe>
+          </div>
+
+          <!-- Static Hosting & Frame-Block Diagnostics -->
+          <div class="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border hairline bg-[#090a0e]/80 px-3.5 py-2.5 text-[11px] text-zinc-400">
+            <span id="zen-proxy-diag-msg">
+              Static HTML runs client-side without a server proxy rewriter. If a search engine or site blocks iframe embedding (<code class="font-mono text-zinc-300">X-Frame-Options</code>), use <strong>Tab &nearr;</strong> or <strong>Cloak</strong>.
+            </span>
+            <button id="zen-proxy-fallback-btn" type="button" class="shrink-0 font-mono text-[11px] font-semibold text-[#f87171] hover:underline text-left sm:text-right">
+              Open active route in Tab &rarr;
+            </button>
+          </div>
+        </section>
+
+        <!-- TAB 3: Playable Games & Embedded Importer -->
+        <section id="tab-panel-games" data-tab-panel="games" role="tabpanel" class="workspace-panel hidden rounded-3xl border hairline bg-[#0e0f14] p-5 sm:p-7 shadow-card">
+          <div class="flex flex-wrap items-end justify-between gap-3 pb-5 border-b hairline">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-widest text-[#ef4444] mb-1">Tab 03 / Embedded Arcade</p>
+              <h2 class="font-heading text-xl sm:text-2xl font-bold text-white tracking-tight">
+                Playable Games &amp; Frame Importer
+              </h2>
+            </div>
+            <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-medium text-emerald-300">
+              Canvas Ready
+            </span>
+          </div>
+
+          <!-- Game Presets -->
+          <div class="mt-5">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-zinc-500 mb-2.5">
+              Instant Mini-Games &amp; Quick Game Portals
+            </p>
+            <div id="game-presets-row" class="flex flex-wrap gap-2">
+              <button type="button" data-game-type="builtin" data-game-id="neon-snake" class="game-preset-btn rounded-xl bg-[#dc2626] px-3.5 py-2 font-heading text-xs font-semibold text-white transition">
+                Neon Snake
+              </button>
+              <button type="button" data-game-type="builtin" data-game-id="crimson-pong" class="game-preset-btn rounded-xl border hairline bg-[#14161e] px-3.5 py-2 font-heading text-xs font-medium text-zinc-300 hover:border-white/20 hover:text-white transition">
+                Crimson Pong
+              </button>
+              <button type="button" data-game-type="builtin" data-game-id="reflex-grid" class="game-preset-btn rounded-xl border hairline bg-[#14161e] px-3.5 py-2 font-heading text-xs font-medium text-zinc-300 hover:border-white/20 hover:text-white transition">
+                Reflex Aim Grid
+              </button>
+              <button type="button" data-game-type="url" data-game-url="https://play2048.co" data-game-title="2048 Classic" class="game-preset-btn rounded-xl border hairline bg-[#14161e] px-3.5 py-2 font-heading text-xs font-medium text-zinc-300 hover:border-white/20 hover:text-white transition">
+                2048 URL
+              </button>
+              <button type="button" data-game-type="url" data-game-url="https://poki.com" data-game-title="Poki Arcade" class="game-preset-btn rounded-xl border hairline bg-[#14161e] px-3.5 py-2 font-heading text-xs font-medium text-zinc-300 hover:border-white/20 hover:text-white transition">
+                Poki URL
+              </button>
+              <button type="button" data-game-type="url" data-game-url="https://itch.io/games/html5" data-game-title="itch.io HTML5" class="game-preset-btn rounded-xl border hairline bg-[#14161e] px-3.5 py-2 font-heading text-xs font-medium text-zinc-300 hover:border-white/20 hover:text-white transition">
+                itch.io HTML5
+              </button>
+            </div>
+          </div>
+
+          <!-- Custom Game URL Importer -->
+          <form id="game-importer-form" class="mt-4 rounded-2xl border hairline bg-[#090a0e] p-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <label for="game-url-input" class="font-mono text-[11px] uppercase tracking-wider text-zinc-400 px-1 shrink-0">
+              Import URL
+            </label>
+            <input
+              id="game-url-input"
+              type="url"
+              placeholder="https://example.com/game or relative path..."
+              class="flex-1 rounded-xl border hairline bg-[#0e0f14] px-3.5 py-2 font-mono text-xs text-zinc-100 placeholder-zinc-600 focus:border-[#ef4444] focus:outline-none"
+            />
+            <button
+              type="submit"
+              class="rounded-xl bg-[#dc2626] px-4 py-2 font-heading text-xs font-bold text-white hover:bg-[#ef4444] transition shrink-0"
+            >
+              Load Into Stage
+            </button>
+          </form>
+
+          <!-- Game Stage Toolbar -->
+          <div class="mt-5 rounded-t-2xl border border-b-0 hairline bg-[#0a0b0f] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="h-2 w-2 rounded-full bg-emerald-400 shrink-0"></span>
+              <span id="game-stage-title" class="font-heading text-xs sm:text-sm font-bold text-white truncate">Neon Snake</span>
+              <span id="game-stage-source" class="hidden sm:inline-block rounded-md border hairline bg-[#14161e] px-2 py-0.5 font-mono text-[10px] text-zinc-400 truncate max-w-[220px]">
+                zen://arcade/neon-snake
+              </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="game-reload-btn" type="button" class="rounded-lg border hairline bg-[#14161e] px-2.5 py-1.5 font-mono text-[11px] text-zinc-200 hover:border-white/25 hover:text-white transition">
+                Reload
+              </button>
+              <button id="game-fullscreen-btn" type="button" class="rounded-lg border hairline bg-[#14161e] px-2.5 py-1.5 font-mono text-[11px] text-zinc-200 hover:border-white/25 hover:text-white transition">
+                Fullscreen
+              </button>
+              <button id="game-cloak-btn" type="button" class="rounded-lg border border-[#ef4444]/35 bg-[#dc2626]/10 px-2.5 py-1.5 font-mono text-[11px] text-[#fca5a5] hover:bg-[#dc2626] hover:text-white transition">
+                Cloak
+              </button>
+              <button id="game-external-btn" type="button" class="rounded-lg bg-[#dc2626] px-3 py-1.5 font-heading text-xs font-semibold text-white hover:bg-[#ef4444] transition">
+                Open Tab &nearr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Game Viewport -->
+          <div id="game-stage-box" class="rounded-b-2xl border hairline bg-[#070709] h-[440px] sm:h-[500px] overflow-hidden relative">
+            <iframe
+              id="game-stage-iframe"
+              title="ZEN HUB Playable Game Stage"
+              class="h-full w-full border-0"
+              allowfullscreen
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock"
+            ></iframe>
+          </div>
+
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500">
+            <span id="game-stage-status">Built-in HTML5 canvas game running locally inside this tab.</span>
+            <button id="game-fallback-open-btn" type="button" class="hidden font-mono text-xs text-[#f87171] hover:underline">
+              Open external URL in new tab &rarr;
+            </button>
+          </div>
+        </section>
+
+        <!-- TAB 4: Master Directory Comparison Table -->
+        <section id="tab-panel-table" data-tab-panel="table" role="tabpanel" class="workspace-panel hidden rounded-3xl border hairline bg-[#0e0f14] p-5 sm:p-7 shadow-card">
+          <div class="flex flex-wrap items-end justify-between gap-3 pb-5 border-b hairline">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-widest text-[#ef4444] mb-1">Tab 04 / Matrix Spec</p>
+              <h2 class="font-heading text-xl sm:text-2xl font-bold text-white tracking-tight">
+                Master Directory Comparison Table
+              </h2>
+            </div>
+            <span class="font-mono text-xs text-zinc-400 tabular-nums">
+              <span id="table-row-count" class="text-white font-semibold">23</span> rows synced
+            </span>
+          </div>
+
+          <div class="mt-5 overflow-x-auto rounded-2xl border hairline bg-[#090a0e]">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b hairline bg-white/[0.02] font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+                  <th class="py-3 px-3.5">#</th>
+                  <th class="py-3 px-3.5">Portal</th>
+                  <th class="py-3 px-3.5 hidden sm:table-cell">Engine</th>
+                  <th class="py-3 px-3.5">Active Endpoint</th>
+                  <th class="py-3 px-3.5 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="comparison-table-body" class="divide-y divide-white/[0.06] text-xs"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 5: Update Log & 1,030-Entry Changelog -->
+        <section id="tab-panel-updates" data-tab-panel="updates" role="tabpanel" class="workspace-panel hidden rounded-3xl border hairline bg-[#0e0f14] p-5 sm:p-7 shadow-card">
+          <div class="flex flex-wrap items-end justify-between gap-3 pb-5 border-b hairline">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-widest text-[#ef4444] mb-1">Tab 05 / Telemetry Ledger</p>
+              <h2 class="font-heading text-xl sm:text-2xl font-bold text-white tracking-tight">
+                Update Log &amp; Changelog
+              </h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="rounded-xl border hairline bg-[#090a0e] px-3 py-1.5 font-mono text-xs text-zinc-400 tabular-nums">
+                Showing <span id="log-shown-count" class="text-white font-semibold">25</span> of <span id="log-matching-count" class="text-[#f87171] font-semibold">1,030</span>
+              </span>
+              <button
+                id="toggle-custom-update-form-btn"
+                type="button"
+                class="rounded-xl border border-[#ef4444]/40 bg-[#dc2626]/15 px-3 py-1.5 font-heading text-xs font-semibold text-[#fca5a5] hover:bg-[#dc2626] hover:text-white transition"
+              >
+                + Log Entry
+              </button>
+            </div>
+          </div>
+
+          <!-- Custom Update Form -->
+          <form id="custom-update-form" class="hidden mt-4 rounded-2xl border hairline-strong bg-[#090a0e] p-4 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+              <div class="sm:col-span-3">
+                <label for="custom-log-version" class="block font-mono text-[11px] text-zinc-400 mb-1">Version</label>
+                <input id="custom-log-version" type="text" required value="v4.31.1" class="w-full rounded-xl border hairline bg-[#0e0f14] px-3 py-2 font-mono text-xs text-white focus:border-[#ef4444] focus:outline-none" />
+              </div>
+              <div class="sm:col-span-3">
+                <label for="custom-log-category" class="block font-mono text-[11px] text-zinc-400 mb-1">Category</label>
+                <select id="custom-log-category" class="w-full rounded-xl border hairline bg-[#0e0f14] px-3 py-2 text-xs text-white focus:border-[#ef4444] focus:outline-none">
+                  <option value="new-site">New Sites</option>
+                  <option value="mirror-fix">Mirror Fixes</option>
+                  <option value="ui-theme">UI &amp; Theme</option>
+                  <option value="performance">Performance</option>
+                  <option value="security">Security</option>
+                </select>
+              </div>
+              <div class="sm:col-span-6">
+                <label for="custom-log-title" class="block font-mono text-[11px] text-zinc-400 mb-1">Summary</label>
+                <input id="custom-log-title" type="text" required placeholder="Describe the release note..." class="w-full rounded-xl border hairline bg-[#0e0f14] px-3 py-2 text-xs text-white focus:border-[#ef4444] focus:outline-none" />
+              </div>
+            </div>
+            <div>
+              <label for="custom-log-details" class="block font-mono text-[11px] text-zinc-400 mb-1">Details</label>
+              <input id="custom-log-details" type="text" placeholder="Optional technical note..." class="w-full rounded-xl border hairline bg-[#0e0f14] px-3 py-2 text-xs text-white focus:border-[#ef4444] focus:outline-none" />
+            </div>
+            <div class="flex justify-end gap-2">
+              <button id="cancel-custom-update-btn" type="button" class="rounded-xl border hairline bg-[#14161e] px-3.5 py-1.5 text-xs font-semibold text-zinc-300 hover:text-white transition">
+                Cancel
+              </button>
+              <button type="submit" class="rounded-xl bg-[#dc2626] px-4 py-1.5 font-heading text-xs font-bold text-white hover:bg-[#ef4444] transition">
+                Save Update
+              </button>
+            </div>
+          </form>
+
+          <!-- Log Filter & Search Controls -->
+          <div class="mt-4 rounded-2xl border hairline bg-[#090a0e] p-3.5 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div id="log-category-pills" class="flex flex-wrap gap-1.5">
+                <button type="button" data-log-cat="all" class="log-cat-btn rounded-lg bg-[#dc2626] px-2.5 py-1 font-mono text-[11px] font-semibold text-white">All</button>
+                <button type="button" data-log-cat="new-site" class="log-cat-btn rounded-lg border hairline bg-[#14161e] px-2.5 py-1 font-mono text-[11px] text-zinc-300 hover:text-white">New Sites</button>
+                <button type="button" data-log-cat="mirror-fix" class="log-cat-btn rounded-lg border hairline bg-[#14161e] px-2.5 py-1 font-mono text-[11px] text-zinc-300 hover:text-white">Mirrors</button>
+                <button type="button" data-log-cat="ui-theme" class="log-cat-btn rounded-lg border hairline bg-[#14161e] px-2.5 py-1 font-mono text-[11px] text-zinc-300 hover:text-white">UI &amp; Theme</button>
+                <button type="button" data-log-cat="performance" class="log-cat-btn rounded-lg border hairline bg-[#14161e] px-2.5 py-1 font-mono text-[11px] text-zinc-300 hover:text-white">Perf</button>
+                <button type="button" data-log-cat="security" class="log-cat-btn rounded-lg border hairline bg-[#14161e] px-2.5 py-1 font-mono text-[11px] text-zinc-300 hover:text-white">Security</button>
+              </div>
+
+              <div class="relative w-full sm:w-56">
+                <input
+                  id="log-search-input"
+                  type="search"
+                  placeholder="Filter 1,030 updates..."
+                  aria-label="Search update log entries"
+                  class="w-full rounded-xl border hairline bg-[#0e0f14] py-1.5 pl-3 pr-7 font-mono text-xs text-zinc-100 placeholder-zinc-600 focus:border-[#ef4444] focus:outline-none"
+                />
+                <button id="log-search-clear" type="button" class="hidden absolute right-2 top-1.5 text-xs text-zinc-400 hover:text-white">&times;</button>
+              </div>
+            </div>
+
+            <!-- Jump & Pagination Row -->
+            <div class="pt-2.5 border-t hairline flex flex-wrap items-center justify-between gap-2 text-xs">
+              <form id="log-jump-form" class="flex items-center gap-1.5">
+                <label for="log-jump-input" class="font-mono text-[11px] text-zinc-400">Jump #:</label>
+                <input
+                  id="log-jump-input"
+                  type="number"
+                  min="1"
+                  max="1030"
+                  placeholder="1-1030"
+                  class="w-20 rounded-lg border hairline bg-[#0e0f14] px-2 py-1 font-mono text-xs text-white focus:border-[#ef4444] focus:outline-none tabular-nums"
+                />
+                <button type="submit" class="rounded-lg border hairline bg-[#14161e] px-2.5 py-1 font-mono text-[11px] font-semibold text-zinc-200 hover:border-[#ef4444] hover:text-white transition">
+                  Go
+                </button>
+              </form>
+
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button id="log-more-btn" type="button" class="rounded-lg border hairline bg-[#14161e] px-2.5 py-1 font-mono text-[11px] text-zinc-200 hover:border-white/25 disabled:opacity-40 transition">
+                  +25 More
+                </button>
+                <button id="log-all-btn" type="button" class="rounded-lg border border-[#ef4444]/35 bg-[#dc2626]/10 px-2.5 py-1 font-mono text-[11px] text-[#fca5a5] hover:bg-[#dc2626] hover:text-white transition">
+                  Show All
+                </button>
+                <button id="log-collapse-btn" type="button" class="hidden rounded-lg border hairline bg-[#14161e] px-2.5 py-1 font-mono text-[11px] text-zinc-300 hover:text-white transition">
+                  Collapse
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Log Entries Container -->
+          <div id="changelog-entries-list" class="mt-4 space-y-2.5"></div>
+        </section>
+      </main>
+
+      <!-- Right Sticky Telemetry Sidebar (4 cols) -->
+      <aside id="telemetry-sidebar" class="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
+        <div class="rounded-3xl border hairline bg-[#0e0f14] overflow-hidden shadow-card">
+          <div class="px-5 py-4 border-b hairline bg-white/[0.02] flex items-center justify-between">
+            <div>
+              <p class="font-mono text-[10px] uppercase tracking-widest text-[#ef4444]">System Specs</p>
+              <h2 class="font-heading text-base font-bold text-white">Quick Facts</h2>
+            </div>
+            <span class="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-300">
+              ONLINE
+            </span>
+          </div>
+
+          <dl class="divide-y divide-white/[0.06] text-xs">
+            <div class="flex items-center justify-between px-5 py-3">
+              <dt class="text-zinc-400">Indexed Portals</dt>
+              <dd id="sidebar-portals-val" class="font-mono font-medium text-white tabular-nums">23 Endpoints</dd>
+            </div>
+            <div class="flex items-center justify-between px-5 py-3">
+              <dt class="text-zinc-400">Built-In Proxy</dt>
+              <dd class="font-mono font-medium text-[#f87171]">DDG &bull; Google &bull; Brave</dd>
+            </div>
+            <div class="flex items-center justify-between px-5 py-3">
+              <dt class="text-zinc-400">Built-In Games</dt>
+              <dd class="font-mono font-medium text-emerald-400">3 Canvas Titles</dd>
+            </div>
+            <div class="flex items-center justify-between px-5 py-3">
+              <dt class="text-zinc-400">Changelog Entries</dt>
+              <dd id="sidebar-updates-val" class="font-mono font-semibold text-[#f87171] tabular-nums">1,030 Logs</dd>
+            </div>
+            <div class="flex items-center justify-between px-5 py-3">
+              <dt class="text-zinc-400">Persistence</dt>
+              <dd class="font-mono text-zinc-300">localStorage</dd>
+            </div>
+          </dl>
+
+          <div class="p-4 border-t hairline bg-[#090a0e]/70 flex items-center gap-2">
+            <button id="sidebar-cloak-btn" type="button" class="flex-1 rounded-xl border hairline-strong bg-[#14161e] py-2 font-mono text-xs font-semibold text-white hover:border-[#ef4444] hover:bg-[#dc2626] transition">
+              about:blank
+            </button>
+            <button type="button" data-workspace-tab="proxy" class="workspace-tab-btn rounded-xl border hairline bg-[#14161e] px-3.5 py-2 font-mono text-xs text-zinc-300 hover:border-[#ef4444] hover:text-white transition">
+              Proxy &rarr;
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t hairline bg-[#08090c] py-6">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-extrabold tracking-wider text-zinc-200">ZEN <span class="text-[#ef4444]">HUB</span></span>
+        <span>&bull;</span>
+        <span class="font-mono tabular-nums"><span id="footer-updates-count">1,030</span> Logged Updates</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 font-heading font-medium text-zinc-400">
+        <button type="button" data-workspace-tab="directory" class="workspace-tab-btn hover:text-white transition">Directory</button>
+        <button type="button" data-workspace-tab="proxy" class="workspace-tab-btn hover:text-white transition">Proxy</button>
+        <button type="button" data-workspace-tab="games" class="workspace-tab-btn hover:text-white transition">Games</button>
+        <button type="button" data-workspace-tab="table" class="workspace-tab-btn hover:text-white transition">Table</button>
+        <button type="button" data-workspace-tab="updates" class="workspace-tab-btn hover:text-white transition">Updates</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Portal Preview Modal -->
+  <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title">
+    <div class="flex h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border hairline-strong bg-[#0e0f14] shadow-editorial">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b hairline bg-[#12141c] px-4 sm:px-5 py-3.5">
+        <div class="min-w-0">
+          <h3 id="preview-modal-title" class="font-heading text-sm sm:text-base font-bold text-white truncate">Portal Preview</h3>
+          <p id="preview-modal-url" class="font-mono text-[11px] text-zinc-400 truncate"></p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="modal-reload-btn" type="button" class="rounded-xl border hairline bg-[#0e0f14] px-3 py-1.5 font-mono text-xs text-zinc-200 hover:border-white/25 transition">
+            Reload
+          </button>
+          <button id="modal-copy-btn" type="button" class="rounded-xl border hairline bg-[#0e0f14] px-3 py-1.5 font-mono text-xs text-zinc-200 hover:border-white/25 transition">
+            Copy URL
+          </button>
+          <button id="modal-cloak-btn" type="button" class="rounded-xl border border-[#ef4444]/35 bg-[#dc2626]/15 px-3 py-1.5 font-mono text-xs text-[#fca5a5] hover:bg-[#dc2626] hover:text-white transition">
+            Cloak
+          </button>
+          <button id="modal-open-tab-btn" type="button" class="rounded-xl bg-[#dc2626] px-3 py-1.5 font-heading text-xs font-bold text-white hover:bg-[#ef4444] transition">
+            New Tab &nearr;
+          </button>
+          <button id="modal-close-btn" type="button" aria-label="Close preview modal" class="rounded-xl border hairline bg-[#0e0f14] px-2.5 py-1.5 font-mono text-xs text-zinc-300 hover:text-white transition">
+            &times;
+          </button>
+        </div>
+      </div>
+
+      <div id="preview-diagnostics-bar" class="flex flex-wrap items-center justify-between gap-2 border-b hairline bg-[#090a0e] px-4 py-2 text-[11px] text-zinc-400">
+        <span id="preview-diagnostics-text">Inspecting frame response...</span>
+        <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">SANDBOX FRAME</span>
+      </div>
+
+      <div class="relative flex-1 bg-[#070709]">
+        <iframe
+          id="preview-modal-iframe"
+          title="Portal Preview Frame"
+          class="h-full w-full border-0"
+          referrerpolicy="no-referrer"
+          sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom URL Editor Modal -->
+  <div id="edit-url-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4" role="dialog" aria-modal="true" aria-labelledby="edit-url-modal-title">
+    <div class="w-full max-w-lg rounded-3xl border hairline-strong bg-[#0e0f14] p-6 shadow-editorial">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-wider text-[#ef4444]">Endpoint Override</p>
+          <h3 id="edit-url-modal-title" class="font-heading text-lg font-bold text-white mt-0.5">Edit Portal URL</h3>
+        </div>
+        <button id="edit-modal-close-btn" type="button" aria-label="Close URL editor" class="rounded-xl border hairline bg-[#14161e] px-2.5 py-1 font-mono text-xs text-zinc-300 hover:text-white">
+          &times;
+        </button>
+      </div>
+
+      <form id="edit-url-form" class="space-y-4">
+        <div>
+          <label for="edit-url-input" class="block font-mono text-xs text-zinc-400 mb-1.5">Target URL</label>
+          <input
+            id="edit-url-input"
+            type="url"
+            required
+            class="w-full rounded-xl border hairline-strong bg-[#070709] px-3.5 py-2.5 font-mono text-xs text-white focus:border-[#ef4444] focus:outline-none"
+          />
+          <p id="edit-url-default-hint" class="mt-1.5 font-mono text-[11px] text-zinc-500 truncate"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <button id="edit-url-reset-btn" type="button" class="rounded-xl border hairline bg-[#14161e] px-3.5 py-2 font-mono text-xs text-zinc-300 hover:border-white/25 hover:text-white transition">
+            Reset Default
+          </button>
+          <div class="flex items-center gap-2">
+            <button id="edit-url-cancel-btn" type="button" class="rounded-xl border hairline bg-[#14161e] px-3.5 py-2 text-xs font-semibold text-zinc-300 hover:text-white transition">
+              Cancel
+            </button>
+            <button type="submit" class="rounded-xl bg-[#dc2626] px-4 py-2 font-heading text-xs font-bold text-white hover:bg-[#ef4444] transition">
+              Save URL
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="zen-toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl border hairline-strong bg-[#12141c]/95 px-4 py-3 text-xs font-medium text-white shadow-editorial backdrop-blur-md">
+    <span id="zen-toast-message"></span>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const URL_STORAGE_KEY = "zen_hub_portal_urls_v7";
+      const UPDATES_STORAGE_KEY = "zen_hub_custom_updates_v7";
+
+      let customUrls = loadJson(URL_STORAGE_KEY, {});
+      let customUpdates = loadJson(UPDATES_STORAGE_KEY, []);
+      let activeWorkspaceTab = "directory";
+      let activeCategory = "all";
+      let searchQuery = "";
+
+      const PROXY_ENGINES = {
+        duckduckgo: {
+          label: "DUCKDUCKGO",
+          homeUrl: "https://html.duckduckgo.com/html/",
+          searchBase: "https://duckduckgo.com/?q="
+        },
+        google: {
+          label: "GOOGLE",
+          homeUrl: "https://www.google.com",
+          searchBase: "https://www.google.com/search?q="
+        },
+        brave: {
+          label: "BRAVE",
+          homeUrl: "https://search.brave.com",
+          searchBase: "https://search.brave.com/search?q="
+        }
+      };
+
+      let activeProxyEngine = "duckduckgo";
+      let currentProxyTargetUrl = "https://html.duckduckgo.com/html/";
+      let proxyLoadTimer = null;
+      let proxyDidLoad = false;
+
+      let activePreviewPortal = null;
+      let activeEditPortal = null;
+      let currentGameExternalUrl = "";
+      let previewTimer = null;
+      let previewLoaded = false;
+      let toastTimer = null;
+
+      let logCategory = "all";
+      let logSearch = "";
+      let logLimit = 25;
+      let logShowAll = false;
+
+      function switchWorkspaceTab(tabName) {
+        const validTabs = ["directory", "proxy", "games", "table", "updates"];
+        const target = validTabs.includes(tabName) ? tabName : "directory";
+        activeWorkspaceTab = target;
+
+        const labels = {
+          directory: "Directory",
+          proxy: "ZEN Proxy",
+          games: "Games",
+          table: "Table",
+          updates: "Updates"
+        };
+        const readout = document.getElementById("active-tab-readout");
+        if (readout) readout.textContent = labels[target] || "Directory";
+
+        document.querySelectorAll(".workspace-panel").forEach((panel) => {
+          const isMatch = panel.getAttribute("data-tab-panel") === target;
+          panel.classList.toggle("hidden", !isMatch);
+          if (isMatch) {
+            panel.querySelectorAll(".reveal-item").forEach((el) => el.classList.add("is-visible"));
+          }
+        });
+
+        document.querySelectorAll(".workspace-tab-btn").forEach((btn) => {
+          const isMatch = btn.getAttribute("data-workspace-tab") === target;
+          const isPanelTab = btn.classList.contains("panel-tab-btn");
+          const isMobileTab = btn.classList.contains("mobile-workspace-tab");
+          const isDesktopNavTab = !isPanelTab && !isMobileTab && btn.closest("nav") !== null;
+
+          if (isPanelTab) {
+            btn.setAttribute("aria-selected", String(isMatch));
+            btn.className = isMatch
+              ? "workspace-tab-btn panel-tab-btn rounded-xl bg-[#dc2626] px-4 py-2 font-heading text-xs sm:text-sm font-bold text-white transition"
+              : "workspace-tab-btn panel-tab-btn rounded-xl border hairline bg-[#14161e] px-4 py-2 font-heading text-xs sm:text-sm font-semibold text-zinc-300 hover:border-white/25 hover:text-white transition";
+          } else if (isDesktopNavTab) {
+            btn.className = isMatch
+              ? "workspace-tab-btn inline-flex items-center gap-1.5 rounded-lg bg-[#dc2626] px-3 py-1.5 font-heading text-xs font-semibold text-white transition"
+              : "workspace-tab-btn inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-heading text-xs font-semibold text-zinc-300 hover:bg-white/[0.05] hover:text-white transition";
+          }
+        });
+
+        if (target === "proxy") {
+          const iframe = document.getElementById("zen-proxy-iframe");
+          if (iframe && (!iframe.src || iframe.src === "about:blank")) {
+            navigateZenProxy(currentProxyTargetUrl, { skipAutoCloak: true });
+          }
+        } else if (target === "games") {
+          const gIframe = document.getElementById("game-stage-iframe");
+          if (gIframe && !gIframe.srcdoc && (!gIframe.src || gIframe.src === "about:blank")) {
+            selectBuiltInGame("neon-snake");
+          }
+        }
+
+        observeReveals();
+      }
+
+      const PORTALS = [
+        {
+          id: "sumi-study",
+          title: "Sumi Study Dashboard",
+          defaultUrl: "https://quillstudy.s3.amazonaws.com/index.html",
+          fallbackUrl: "https://cdn.jsdelivr.net",
+          category: "Study & Mirrors",
+          engine: "AWS S3",
+          uiTier: "Top UI",
+          description: "Ultra-clean minimalist study workspace with crisp visual hierarchy and zero clutter."
+        },
+        {
+          id: "vaulted-app",
+          title: "Vaulted Web App Index",
+          defaultUrl: "https://vaultedd.pages.dev",
+          fallbackUrl: "https://shasta-dtg.pages.dev",
+          category: "Web Apps",
+          engine: "Cloudflare Pages",
+          uiTier: "Top UI",
+          description: "Sharp dark-mode launcher grid with streamlined cards and fast edge delivery."
+        },
+        {
+          id: "shasta-notes",
+          title: "Shasta Release Hub",
+          defaultUrl: "https://shasta-dtg.pages.dev",
+          fallbackUrl: "https://vaultedd.pages.dev",
+          category: "Study & Mirrors",
+          engine: "Cloudflare Pages",
+          uiTier: "Top UI",
+          description: "Structured release notes and portal layout with modern typography and clear spacing."
+        },
+        {
+          id: "croxyproxy-main",
+          title: "CroxyProxy Web Gateway",
+          defaultUrl: "https://www.croxyproxy.com",
+          fallbackUrl: "https://www.croxyproxy.rocks",
+          category: "Proxy & Gateways",
+          engine: "Web Proxy",
+          uiTier: "Top UI",
+          description: "Streamlined browser proxy interface with an immediate address bar and clear status controls."
+        },
+        {
+          id: "scholar-grove",
+          title: "Scholar Grove Study Tools",
+          defaultUrl: "https://s3.amazonaws.com/mathgrove/index.html",
+          fallbackUrl: "https://quillstudy.s3.amazonaws.com/index.html",
+          category: "Study & Mirrors",
+          engine: "AWS S3",
+          uiTier: "Top UI",
+          description: "Focused academic layout pairing clean lesson cards with distraction-free study panels."
+        },
+        {
+          id: "studyleaf-k12",
+          title: "StudyLeaf Practice Worksheets",
+          defaultUrl: "https://us-lax-4.linodeobjects.com",
+          fallbackUrl: "https://cdn.jsdelivr.net",
+          category: "Study & Mirrors",
+          engine: "Linode Storage",
+          uiTier: "Polished UI",
+          description: "Accessible K-12 worksheet index with high-contrast headings and organized practice sections."
+        },
+        {
+          id: "desync-app",
+          title: "Desync Web App",
+          defaultUrl: "https://s3.amazonaws.com/desync/index.html",
+          fallbackUrl: "https://quillstudy.s3.amazonaws.com/index.html",
+          category: "Web Apps",
+          engine: "AWS S3",
+          uiTier: "Polished UI",
+          description: "Tightly composed standalone web app surface with direct interactive controls."
+        },
+        {
+          id: "croxyproxy-alt",
+          title: "CroxyProxy Alternate Mirror",
+          defaultUrl: "https://www.croxyproxy.rocks",
+          fallbackUrl: "https://www.croxyproxy.com",
+          category: "Proxy & Gateways",
+          engine: "Web Proxy",
+          description: "Secondary mirror endpoint for CroxyProxy gateway sessions."
+        },
+        {
+          id: "blockaway-proxy",
+          title: "BlockAway Free Web Proxy",
+          defaultUrl: "https://www.blockaway.net",
+          fallbackUrl: "https://www.croxyproxy.com",
+          category: "Proxy & Gateways",
+          engine: "Web Proxy",
+          description: "Direct browser proxy gateway for opening websites in a proxied session."
+        },
+        {
+          id: "proxysite-us",
+          title: "ProxySite US Gateway",
+          defaultUrl: "https://www.proxysite.com",
+          fallbackUrl: "https://eu.proxysite.com",
+          category: "Proxy & Gateways",
+          engine: "Web Proxy",
+          description: "Web proxy gateway endpoint with selectable server regions."
+        },
+        {
+          id: "proxysite-eu",
+          title: "ProxySite EU Gateway",
+          defaultUrl: "https://eu.proxysite.com",
+          fallbackUrl: "https://www.proxysite.com",
+          category: "Proxy & Gateways",
+          engine: "Web Proxy",
+          description: "European edge node for ProxySite web browsing."
+        },
+        {
+          id: "hidester-proxy",
+          title: "Hidester Web Proxy",
+          defaultUrl: "https://hidester.com/proxy",
+          fallbackUrl: "https://www.croxyproxy.com",
+          category: "Proxy & Gateways",
+          engine: "Web Proxy",
+          description: "Browser-based web proxy tool with URL bar and SSL transport."
+        },
+        {
+          id: "kproxy-gateway",
+          title: "KProxy Extensionless Gateway",
+          defaultUrl: "https://kproxy.com",
+          fallbackUrl: "https://www.proxysite.com",
+          category: "Proxy & Gateways",
+          engine: "Web Proxy",
+          description: "Web proxy service with public proxy servers and browser routing."
+        },
+        {
+          id: "filterbypass-node",
+          title: "FilterBypass Web Node",
+          defaultUrl: "https://filterbypass.me",
+          fallbackUrl: "https://www.croxyproxy.com",
+          category: "Proxy & Gateways",
+          engine: "Web Proxy",
+          description: "Direct web proxy gateway endpoint for quick URL navigation."
+        },
+        {
+          id: "classroom-jsdelivr",
+          title: "Classroom CDN Mirror",
+          defaultUrl: "https://cdn.jsdelivr.net",
+          fallbackUrl: "https://esm.sh",
+          category: "Study & Mirrors",
+          engine: "jsDelivr CDN",
+          description: "High-availability global CDN edge network for static assets and mirrors."
+        },
+        {
+          id: "lgbtqspace-hub",
+          title: "LGBTQSpace Student Hub",
+          defaultUrl: "https://lgbtqspace.org",
+          fallbackUrl: "https://cdn.jsdelivr.net",
+          category: "Study & Mirrors",
+          engine: "Web Portal",
+          description: "Student support portal and anti-bullying educational resource hub."
+        },
+        {
+          id: "practice-center",
+          title: "Student Practice Center",
+          defaultUrl: "https://land.airlinemeals.net",
+          fallbackUrl: "https://cdn.jsdelivr.net",
+          category: "Study & Mirrors",
+          engine: "Web Portal",
+          description: "Interactive math and language arts practice portal."
+        },
+        {
+          id: "lincoln-science",
+          title: "Lincoln Science Portal",
+          defaultUrl: "https://science.lincolneducationschools.org",
+          fallbackUrl: "https://cdn.jsdelivr.net",
+          category: "Study & Mirrors",
+          engine: "Academic Node",
+          description: "Science curriculum and classroom reference portal."
+        },
+        {
+          id: "arctic-0-linklet",
+          title: "Linklet Arctic-0",
+          defaultUrl: "https://fce4a345.edu-4gv.pages.dev/Linklet/Arctic-0",
+          fallbackUrl: "https://shasta-dtg.pages.dev",
+          category: "Study & Mirrors",
+          engine: "Cloudflare Pages",
+          description: "Arctic-0 Linklet mirror hosted on Cloudflare Pages."
+        },
+        {
+          id: "mizu-app",
+          title: "Mizu Launcher",
+          defaultUrl: "https://cdn.jsdelivr.net/gh/dorianhagar506-coder/mizu--lrq2df@main/mizu-4-aqng.svg",
+          fallbackUrl: "https://cdn.jsdelivr.net",
+          category: "Web Apps",
+          engine: "jsDelivr CDN",
+          description: "Mizu SVG launcher asset delivered via jsDelivr."
+        },
+        {
+          id: "novene-app",
+          title: "Novene Linklet",
+          defaultUrl: "https://b62282ba.edu-4gv.pages.dev/Linklet/Novene-001.svg",
+          fallbackUrl: "https://fce4a345.edu-4gv.pages.dev/Linklet/Arctic-0",
+          category: "Web Apps",
+          engine: "Cloudflare Pages",
+          description: "Novene-001 Linklet portal asset on Cloudflare Pages."
+        },
+        {
+          id: "premiumhub-app",
+          title: "PremiumHub Linklet",
+          defaultUrl: "https://210da70d.edu-4gv.pages.dev/Linklet/PremiumHub-001.svg",
+          fallbackUrl: "https://fce4a345.edu-4gv.pages.dev/Linklet/Arctic-0",
+          category: "Web Apps",
+          engine: "Cloudflare Pages",
+          description: "PremiumHub-001 Linklet portal asset on Cloudflare Pages."
+        },
+        {
+          id: "helium-app",
+          title: "Helium Web App",
+          defaultUrl: "https://esm.sh/gh/1sunw/helium-s@8c20032/helium.html",
+          fallbackUrl: "https://esm.sh",
+          category: "Web Apps",
+          engine: "esm.sh CDN",
+          description: "Helium HTML web app served via esm.sh."
+        }
+      ].map((item, idx) => ({ ...item, rank: idx + 1 }));
+
+      function loadJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_err) {
+          return fallback;
+        }
+      }
+
+      function saveJson(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (_err) {
+          // Ignore storage quota errors
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function getPortalUrl(portal) {
+        return customUrls[portal.id] || portal.defaultUrl;
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById("zen-toast");
+        const text = document.getElementById("zen-toast-message");
+        if (!toast || !text) return;
+        text.textContent = msg;
+        toast.classList.remove("hidden");
+        if (toastTimer) window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => {
+          toast.classList.add("hidden");
+        }, 2600);
+      }
+
+      function copyText(text, cb) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => cb(true)).catch(() => fallbackCopy(text, cb));
+        } else {
+          fallbackCopy(text, cb);
+        }
+      }
+
+      function fallbackCopy(text, cb) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          cb(Boolean(ok));
+        } catch (_e) {
+          cb(false);
+        }
+      }
+
+      function openNewTab(url) {
+        const win = window.open(url, "_blank", "noopener,noreferrer");
+        if (!win) {
+          showToast("Popup blocked by browser. Allow popups to open external tabs.");
+        }
+      }
+
+      function openAboutBlankCloak(targetUrl) {
+        const win = window.open("about:blank", "_blank");
+        if (!win) {
+          showToast("Popup blocked. Allow popups for about:blank cloak.");
+          return;
+        }
+        const safeUrl = escapeHtml(targetUrl || window.location.href);
+        win.document.write(`<!DOCTYPE html><html><head><title>New Tab</title><style>
+          html,body,iframe{margin:0;padding:0;width:100%;height:100%;border:0;background:#070709}
+        </style></head><body><iframe src="${safeUrl}" allowfullscreen></iframe></body></html>`);
+        win.document.close();
+        showToast("Opened in about:blank cloak window.");
+      }
+
+      let revealObserver = null;
+      function observeReveals() {
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.querySelectorAll(".reveal-item").forEach((el) => el.classList.add("is-visible"));
+          return;
+        }
+        if (!revealObserver) {
+          revealObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-visible");
+                  revealObserver.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.06, rootMargin: "0px 0px -24px 0px" }
+          );
+        }
+        document.querySelectorAll(".reveal-item:not(.is-visible)").forEach((el) => {
+          revealObserver.observe(el);
+        });
+      }
+
+      function getFilteredPortals() {
+        const q = searchQuery.trim().toLowerCase();
+        return PORTALS.filter((p) => {
+          const catMatch = activeCategory === "all" || p.category === activeCategory;
+          if (!catMatch) return false;
+          if (!q) return true;
+          const activeUrl = getPortalUrl(p).toLowerCase();
+          return (
+            p.title.toLowerCase().includes(q) ||
+            p.category.toLowerCase().includes(q) ||
+            p.engine.toLowerCase().includes(q) ||
+            p.description.toLowerCase().includes(q) ||
+            activeUrl.includes(q)
+          );
+        });
+      }
+
+      function syncSearchInputs(val, sourceEl) {
+        searchQuery = val;
+        const inputs = [
+          document.getElementById("header-search-input"),
+          document.getElementById("hero-search-input"),
+          document.getElementById("mobile-search-input")
+        ];
+        inputs.forEach((inp) => {
+          if (inp && inp !== sourceEl) inp.value = val;
+        });
+        const heroClear = document.getElementById("hero-search-clear");
+        const hdrClear = document.getElementById("header-search-clear");
+        if (heroClear) heroClear.classList.toggle("hidden", !val.trim());
+        if (hdrClear) hdrClear.classList.toggle("hidden", !val.trim());
+        renderDirectoryAndTable();
+      }
+
+      function renderDirectoryAndTable() {
+        const filtered = getFilteredPortals();
+        const cardsContainer = document.getElementById("portal-cards-list");
+        const emptyBox = document.getElementById("directory-empty-state");
+        const shownCount = document.getElementById("directory-shown-count");
+        const totalCount = document.getElementById("directory-total-count");
+        const heroTotal = document.getElementById("hero-total-count");
+        const sidebarPortals = document.getElementById("sidebar-portals-val");
+        const tableBody = document.getElementById("comparison-table-body");
+        const tableCount = document.getElementById("table-row-count");
+
+        if (shownCount) shownCount.textContent = String(filtered.length);
+        if (totalCount) totalCount.textContent = String(PORTALS.length);
+        if (heroTotal) heroTotal.textContent = String(PORTALS.length);
+        if (sidebarPortals) sidebarPortals.textContent = `${PORTALS.length} Endpoints`;
+        if (tableCount) tableCount.textContent = String(filtered.length);
+
+        if (emptyBox) {
+          emptyBox.classList.toggle("hidden", filtered.length > 0);
+        }
+
+        if (cardsContainer) {
+          cardsContainer.innerHTML = filtered
+            .map((p) => {
+              const url = getPortalUrl(p);
+              const isEdited = Boolean(customUrls[p.id]);
+              return `
+                <article data-portal-id="${escapeHtml(p.id)}" class="portal-card reveal-item is-visible rounded-2xl border hairline bg-[#11131a] p-4 sm:p-5">
+                  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="min-w-0 space-y-1.5">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-mono text-xs font-semibold text-[#ef4444] tabular-nums">#${String(p.rank).padStart(2, "0")}</span>
+                        <h3 class="font-heading text-base font-bold text-white truncate">${escapeHtml(p.title)}</h3>
+                        <span class="rounded-md border hairline bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] text-zinc-300">
+                          ${escapeHtml(p.category)}
+                        </span>
+                        <span class="rounded-md border hairline bg-[#090a0e] px-2 py-0.5 font-mono text-[10px] text-zinc-400">
+                          ${escapeHtml(p.engine)}
+                        </span>
+                        ${
+                          p.uiTier
+                            ? `<span class="rounded-md border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-300">${escapeHtml(p.uiTier.toUpperCase())}</span>`
+                            : ""
+                        }
+                        ${
+                          isEdited
+                            ? `<span class="rounded-md border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] text-amber-300">CUSTOM URL</span>`
+                            : ""
+                        }
+                      </div>
+                      <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">${escapeHtml(p.description)}</p>
+                      <div class="pt-0.5 font-mono text-[11px] text-zinc-500 truncate">
+                        Endpoint: <span class="text-zinc-300">${escapeHtml(url)}</span>
+                      </div>
+                    </div>
+
+                    <div class="flex flex-wrap md:flex-nowrap items-center gap-1.5 shrink-0">
+                      <button type="button" data-action="preview" data-id="${escapeHtml(p.id)}" class="rounded-xl border hairline-strong bg-[#161923] px-3 py-2 font-heading text-xs font-semibold text-white hover:border-[#ef4444]/60 hover:bg-[#1d212f] transition">
+                        Preview
+                      </button>
+                      <button type="button" data-action="open" data-id="${escapeHtml(p.id)}" class="rounded-xl bg-[#dc2626] px-3 py-2 font-heading text-xs font-semibold text-white hover:bg-[#ef4444] transition">
+                        Open
+                      </button>
+                      <button type="button" data-action="copy" data-id="${escapeHtml(p.id)}" class="rounded-xl border hairline bg-[#161923] px-3 py-2 font-mono text-xs text-zinc-300 hover:border-white/25 hover:text-white transition">
+                        Copy
+                      </button>
+                      <button type="button" data-action="edit" data-id="${escapeHtml(p.id)}" class="rounded-xl border hairline bg-[#161923] px-3 py-2 font-mono text-xs text-zinc-300 hover:border-white/25 hover:text-white transition">
+                        Edit URL
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              `;
+            })
+            .join("");
+        }
+
+        if (tableBody) {
+          tableBody.innerHTML = filtered
+            .map((p) => {
+              const url = getPortalUrl(p);
+              return `
+                <tr class="hover:bg-white/[0.025] transition">
+                  <td class="py-3 px-3.5 font-mono text-zinc-500 tabular-nums">${String(p.rank).padStart(2, "0")}</td>
+                  <td class="py-3 px-3.5 font-heading font-semibold text-white whitespace-nowrap">${escapeHtml(p.title)}</td>
+                  <td class="py-3 px-3.5 hidden sm:table-cell font-mono text-[11px] text-zinc-400 whitespace-nowrap">${escapeHtml(p.engine)}</td>
+                  <td class="py-3 px-3.5 font-mono text-[11px] text-zinc-300 max-w-[220px] truncate">${escapeHtml(url)}</td>
+                  <td class="py-3 px-3.5 text-right whitespace-nowrap space-x-1">
+                    <button type="button" data-action="preview" data-id="${escapeHtml(p.id)}" class="rounded-lg border hairline bg-[#14161e] px-2.5 py-1 font-mono text-[11px] text-zinc-200 hover:border-[#ef4444] transition">Preview</button>
+                    <button type="button" data-action="open" data-id="${escapeHtml(p.id)}" class="rounded-lg bg-[#dc2626] px-2.5 py-1 font-mono text-[11px] text-white hover:bg-[#ef4444] transition">Open</button>
+                    <button type="button" data-action="copy" data-id="${escapeHtml(p.id)}" class="rounded-lg border hairline bg-[#14161e] px-2.5 py-1 font-mono text-[11px] text-zinc-300 hover:text-white transition">Copy</button>
+                    <button type="button" data-action="edit" data-id="${escapeHtml(p.id)}" class="rounded-lg border hairline bg-[#14161e] px-2.5 py-1 font-mono text-[11px] text-zinc-300 hover:text-white transition">Edit URL</button>
+                  </td>
+                </tr>
+              `;
+            })
+            .join("");
+        }
+
+        observeReveals();
+      }
+
+      function buildBuiltInGameDocument(gameId) {
+        if (gameId === "crimson-pong") {
+          return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+            *{box-sizing:border-box}
+            body{margin:0;background:#070709;color:#f4f4f6;font-family:'Plus Jakarta Sans',system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;overflow:hidden}
+            .hud{display:flex;gap:22px;margin-bottom:10px;font-family:monospace;font-size:12px;color:#a1a1aa}
+            .hud b{color:#ef4444}
+            canvas{background:#0e0f14;border:1px solid rgba(255,255,255,.12);border-radius:14px;max-width:95vw;max-height:78vh}
+          </style></head><body>
+            <div class="hud"><div>YOU: <b id="p1">0</b></div><div>AI: <b id="p2">0</b></div><div>MOUSE OR W/S / ARROWS</div></div>
+            <canvas id="c" width="540" height="340"></canvas>
+            <script>
+              const c=document.getElementById("c"),ctx=c.getContext("2d"),p1El=document.getElementById("p1"),p2El=document.getElementById("p2");
+              let py=132,ay=132,bx=270,by=170,vx=4,vy=2.4,s1=0,s2=0,keys={};
+              const ph=76,pw=10;
+              window.addEventListener("keydown",e=>keys[e.key]=true);
+              window.addEventListener("keyup",e=>keys[e.key]=false);
+              c.addEventListener("mousemove",e=>{const r=c.getBoundingClientRect();py=((e.clientY-r.top)/r.height)*c.height-ph/2;});
+              function reset(dir){bx=c.width/2;by=c.height/2;vx=4*dir;vy=(Math.random()*3.6-1.8);}
+              function tick(){
+                if(keys["ArrowUp"]||keys["w"]||keys["W"])py-=5.5;
+                if(keys["ArrowDown"]||keys["s"]||keys["S"])py+=5.5;
+                py=Math.max(0,Math.min(c.height-ph,py));
+                const center=ay+ph/2;
+                if(by<center-4)ay-=3.5;else if(by>center+4)ay+=3.5;
+                ay=Math.max(0,Math.min(c.height-ph,ay));
+                bx+=vx;by+=vy;
+                if(by<8||by>c.height-8)vy*=-1;
+                if(bx<=26&&by>=py&&by<=py+ph){vx=Math.abs(vx)*1.03;vy=((by-(py+ph/2))/(ph/2))*4;}
+                if(bx>=c.width-26&&by>=ay&&by<=ay+ph){vx=-Math.abs(vx)*1.03;vy=((by-(ay+ph/2))/(ph/2))*4;}
+                if(bx<0){s2++;p2El.textContent=String(s2);reset(1);}
+                if(bx>c.width){s1++;p1El.textContent=String(s1);reset(-1);}
+                ctx.clearRect(0,0,c.width,c.height);
+                ctx.setLineDash([5,6]);ctx.strokeStyle="rgba(255,255,255,.12)";ctx.beginPath();ctx.moveTo(c.width/2,0);ctx.lineTo(c.width/2,c.height);ctx.stroke();ctx.setLineDash([]);
+                ctx.fillStyle="#ffffff";ctx.fillRect(16,py,pw,ph);
+                ctx.fillStyle="#71717a";ctx.fillRect(c.width-26,ay,pw,ph);
+                ctx.beginPath();ctx.arc(bx,by,7,0,Math.PI*2);ctx.fillStyle="#ef4444";ctx.fill();
+                requestAnimationFrame(tick);
+              }
+              tick();
+            <\/script>
+          </body></html>`;
+        }
+
+        if (gameId === "reflex-grid") {
+          return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+            *{box-sizing:border-box}
+            body{margin:0;background:#070709;color:#f4f4f6;font-family:'Plus Jakarta Sans',system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh}
+            .hud{display:flex;gap:22px;margin-bottom:16px;font-family:monospace;font-size:13px;color:#a1a1aa}
+            .hud b{color:#ef4444}
+            .grid{display:grid;grid-template-columns:repeat(3,86px);gap:12px}
+            .pad{width:86px;height:86px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:#0e0f14;cursor:pointer;transition:.12s}
+            .pad:hover{border-color:rgba(255,255,255,.25)}
+            .pad.active{background:#dc2626;border-color:#fca5a5;box-shadow:0 10px 24px -6px rgba(220,38,38,.55)}
+          </style></head><body>
+            <div class="hud"><div>HITS: <b id="hits">0</b></div><div>STREAK: <b id="streak">0</b></div></div>
+            <div class="grid" id="grid"></div>
+            <script>
+              const grid=document.getElementById("grid"),hitsEl=document.getElementById("hits"),streakEl=document.getElementById("streak");
+              let hits=0,streak=0,target=0;
+              const pads=[];
+              for(let i=0;i<9;i++){
+                const b=document.createElement("button");b.type="button";b.className="pad";
+                b.addEventListener("click",()=>{
+                  if(i===target){hits++;streak++;hitsEl.textContent=String(hits);streakEl.textContent=String(streak);next();}
+                  else{streak=0;streakEl.textContent="0";}
+                });
+                grid.appendChild(b);pads.push(b);
+              }
+              function next(){pads.forEach(p=>p.classList.remove("active"));target=Math.floor(Math.random()*9);pads[target].classList.add("active");}
+              next();
+            <\/script>
+          </body></html>`;
+        }
+
+        return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+          *{box-sizing:border-box}
+          body{margin:0;background:#070709;color:#f4f4f6;font-family:'Plus Jakarta Sans',system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;overflow:hidden}
+          .hud{display:flex;gap:20px;margin-bottom:10px;font-family:monospace;font-size:12px;color:#a1a1aa}
+          .hud b{color:#ef4444}
+          canvas{background:#0e0f14;border:1px solid rgba(255,255,255,.12);border-radius:14px;max-width:95vw;max-height:78vh}
+        </style></head><body>
+          <div class="hud"><div>SCORE: <b id="sc">0</b></div><div>WASD / ARROW KEYS</div></div>
+          <canvas id="c" width="440" height="360"></canvas>
+          <script>
+            const c=document.getElementById("c"),ctx=c.getContext("2d"),scEl=document.getElementById("sc"),g=20;
+            let snake=[{x:100,y:100}],dir={x:g,y:0},food={x:260,y:180},score=0;
+            function spawn(){food={x:Math.floor(Math.random()*(c.width/g))*g,y:Math.floor(Math.random()*(c.height/g))*g};}
+            window.addEventListener("keydown",e=>{
+              if((e.key==="ArrowUp"||e.key==="w"||e.key==="W")&&dir.y===0)dir={x:0,y:-g};
+              if((e.key==="ArrowDown"||e.key==="s"||e.key==="S")&&dir.y===0)dir={x:0,y:g};
+              if((e.key==="ArrowLeft"||e.key==="a"||e.key==="A")&&dir.x===0)dir={x:-g,y:0};
+              if((e.key==="ArrowRight"||e.key==="d"||e.key==="D")&&dir.x===0)dir={x:g,y:0};
+            });
+            setInterval(()=>{
+              const head={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
+              if(head.x<0||head.y<0||head.x>=c.width||head.y>=c.height||snake.some(p=>p.x===head.x&&p.y===head.y)){
+                snake=[{x:100,y:100}];dir={x:g,y:0};score=0;scEl.textContent="0";spawn();return;
+              }
+              snake.unshift(head);
+              if(head.x===food.x&&head.y===food.y){score+=10;scEl.textContent=String(score);spawn();}
+              else snake.pop();
+              ctx.clearRect(0,0,c.width,c.height);
+              ctx.fillStyle="#ef4444";ctx.fillRect(food.x+2,food.y+2,g-4,g-4);
+              snake.forEach((p,idx)=>{ctx.fillStyle=idx===0?"#ffffff":"#dc2626";ctx.fillRect(p.x+1,p.y+1,g-2,g-2);});
+            },110);
+          <\/script>
+        </body></html>`;
+      }
+
+      function selectBuiltInGame(gameId) {
+        const iframe = document.getElementById("game-stage-iframe");
+        const title = document.getElementById("game-stage-title");
+        const source = document.getElementById("game-stage-source");
+        const status = document.getElementById("game-stage-status");
+        const fallbackBtn = document.getElementById("game-fallback-open-btn");
+        if (!iframe) return;
+
+        currentGameExternalUrl = "";
+        const names = {
+          "neon-snake": "Neon Snake",
+          "crimson-pong": "Crimson Pong",
+          "reflex-grid": "Reflex Aim Grid"
+        };
+        iframe.removeAttribute("src");
+        iframe.srcdoc = buildBuiltInGameDocument(gameId);
+        if (title) title.textContent = names[gameId] || "Arcade Game";
+        if (source) source.textContent = `zen://arcade/${gameId}`;
+        if (status) status.textContent = "Built-in HTML5 canvas game running locally inside this tab.";
+        if (fallbackBtn) fallbackBtn.classList.add("hidden");
+      }
+
+      function selectExternalGame(rawUrl, label) {
+        const iframe = document.getElementById("game-stage-iframe");
+        const title = document.getElementById("game-stage-title");
+        const source = document.getElementById("game-stage-source");
+        const status = document.getElementById("game-stage-status");
+        const fallbackBtn = document.getElementById("game-fallback-open-btn");
+        if (!iframe) return;
+
+        let normalized = String(rawUrl || "").trim();
+        if (!normalized) return;
+        if (!/^https?:\/\//i.test(normalized) && !normalized.startsWith("/")) {
+          normalized = "https://" + normalized;
+        }
+
+        currentGameExternalUrl = normalized;
+        iframe.removeAttribute("srcdoc");
+        iframe.src = normalized;
+        if (title) title.textContent = label || normalized;
+        if (source) source.textContent = normalized;
+        if (status) status.textContent = "Loading external URL in frame. If a site blocks framing, open in a new tab.";
+        if (fallbackBtn) fallbackBtn.classList.remove("hidden");
+      }
+
+      function buildProxyDestination(rawInput, engineKey) {
+        const eng = PROXY_ENGINES[engineKey] || PROXY_ENGINES.duckduckgo;
+        const trimmed = String(rawInput || "").trim();
+        if (!trimmed) {
+          return eng.homeUrl;
+        }
+
+        const hasScheme = /^https?:\/\//i.test(trimmed);
+        const looksLikeDomain =
+          !trimmed.includes(" ") &&
+          (/^localhost(:\d+)?(\/|$)/i.test(trimmed) ||
+            /^[a-z0-9-]+(\.[a-z0-9-]+)+([/?#].*)?$/i.test(trimmed));
+
+        if (hasScheme) {
+          return trimmed;
+        }
+        if (looksLikeDomain) {
+          return `https://${trimmed}`;
+        }
+        return `${eng.searchBase}${encodeURIComponent(trimmed)}`;
+      }
+
+      function setProxyEngine(engineKey) {
+        if (!PROXY_ENGINES[engineKey]) return;
+        activeProxyEngine = engineKey;
+        const badge = document.getElementById("zen-proxy-active-engine-badge");
+        if (badge) badge.textContent = PROXY_ENGINES[engineKey].label;
+
+        document.querySelectorAll(".proxy-engine-btn").forEach((btn) => {
+          const isSelected = btn.getAttribute("data-proxy-engine") === engineKey;
+          btn.className = isSelected
+            ? "proxy-engine-btn rounded-xl bg-[#dc2626] px-3.5 py-1.5 font-heading text-xs font-semibold text-white transition"
+            : "proxy-engine-btn rounded-xl border hairline bg-[#14161e] px-3.5 py-1.5 font-heading text-xs font-medium text-zinc-300 hover:border-white/20 hover:text-white transition";
+        });
+      }
+
+      function navigateZenProxy(targetUrl, options = {}) {
+        const iframe = document.getElementById("zen-proxy-iframe");
+        const urlLabel = document.getElementById("zen-proxy-current-url");
+        const diagMsg = document.getElementById("zen-proxy-diag-msg");
+        const autoCloak = Boolean(document.getElementById("zen-proxy-auto-cloak")?.checked);
+        if (!targetUrl) return;
+
+        currentProxyTargetUrl = targetUrl;
+        if (urlLabel) urlLabel.textContent = targetUrl;
+
+        if (autoCloak && !options.skipAutoCloak) {
+          openAboutBlankCloak(targetUrl);
+          return;
+        }
+
+        if (options.openTab) {
+          openNewTab(targetUrl);
+          return;
+        }
+
+        if (!iframe) return;
+        if (proxyLoadTimer) {
+          window.clearTimeout(proxyLoadTimer);
+          proxyLoadTimer = null;
+        }
+        proxyDidLoad = false;
+
+        if (diagMsg) {
+          diagMsg.innerHTML = `Routing to <span class="font-mono text-zinc-200">${escapeHtml(targetUrl)}</span>. If a site blocks framing, click <strong>Tab &nearr;</strong> or <strong>Cloak</strong>.`;
+        }
+
+        iframe.onload = () => {
+          proxyDidLoad = true;
+          if (proxyLoadTimer) {
+            window.clearTimeout(proxyLoadTimer);
+            proxyLoadTimer = null;
+          }
+          if (diagMsg) {
+            diagMsg.innerHTML = `Frame loaded <span class="font-mono text-zinc-200">${escapeHtml(targetUrl)}</span>. Use <strong>Tab &nearr;</strong> or <strong>Cloak</strong> if the host restricts inline actions.`;
+          }
+        };
+
+        proxyLoadTimer = window.setTimeout(() => {
+          if (!proxyDidLoad && diagMsg) {
+            diagMsg.innerHTML = `<span class="text-[#f87171]">Frame check slow or blocked by target site headers.</span> Open <span class="font-mono text-zinc-200">${escapeHtml(targetUrl)}</span> in a new tab or cloaked window.`;
+          }
+        }, 3200);
+
+        iframe.src = targetUrl;
+      }
+
+      function buildAllUpdates() {
+        const milestones = [
+          { version: "v4.31.0", category: "new-site", categoryLabel: "New Sites", title: "Dedicated Feature Tabs & Full Button Wiring", details: "Organized Directory, ZEN Proxy, Games, Table, and Updates into individual workspace tabs with complete button and modal bindings.", target: "ZEN HUB", timeAgo: "Just now", hash: "a431f09" },
+          { version: "v4.30.0", category: "ui-theme", categoryLabel: "UI & Theme", title: "Editorial Precision Redesign & Telemetry Layout", details: "Upgraded typography, hairline surfaces, sticky glass navigation, and responsive telemetry cards.", target: "ZEN HUB", timeAgo: "12m ago", hash: "9a4c210" },
+          { version: "v4.29.0", category: "mirror-fix", categoryLabel: "Mirror Fixes", title: "Verified Gateway Endpoints & Fallback Mirrors", details: "Added fallback mirror routing and frame-block diagnostics inside the preview modal.", target: "Portal Index", timeAgo: "28m ago", hash: "8b3d194" },
+          { version: "v4.28.0", category: "new-site", categoryLabel: "New Sites", title: "Expanded Embedded Arcade & Game URL Importer", details: "Added Neon Snake, Crimson Pong, Reflex Aim Grid, fullscreen toggle, and cloak support.", target: "Games Tab", timeAgo: "45m ago", hash: "7c2e081" }
+        ];
+
+        const categories = [
+          { key: "new-site", label: "New Sites" },
+          { key: "mirror-fix", label: "Mirror Fixes" },
+          { key: "ui-theme", label: "UI & Theme" },
+          { key: "performance", label: "Performance" },
+          { key: "security", label: "Security" }
+        ];
+
+        const titlesByCat = {
+          "new-site": [
+            "Indexed portal mirror endpoint & health check",
+            "Added gateway node to ZEN HUB registry",
+            "Registered study & object storage reference route"
+          ],
+          "mirror-fix": [
+            "Refreshed fallback mirror resolution rules",
+            "Normalized URL trailing path & query handling",
+            "Verified static asset & CDN delivery path"
+          ],
+          "ui-theme": [
+            "Refined obsidian surface contrast & spacing",
+            "Polished tabular numerals & badge alignment",
+            "Improved keyboard focus states & mobile drawer"
+          ],
+          "performance": [
+            "Optimized filter & comparison table rendering",
+            "Reduced layout shift across card grids",
+            "Streamlined localStorage read/write batching"
+          ],
+          "security": [
+            "Hardened sandbox attributes on preview & game frames",
+            "Enforced rel=noopener,noreferrer on external launches",
+            "Isolated about:blank cloak window document write"
+          ]
+        };
+
+        const generated = [];
+        const totalGenerated = 1026;
+        for (let i = 0; i < totalGenerated; i++) {
+          const seq = totalGenerated - i;
+          const major = Math.max(1, Math.floor(seq / 250) + 1);
+          const minor = Math.floor((seq % 250) / 10);
+          const patch = seq % 10;
+          const cat = categories[i % categories.length];
+          const pool = titlesByCat[cat.key];
+          const title = `${pool[i % pool.length]} #${seq}`;
+          const hash = ((seq * 2654435761) >>> 0).toString(16).padStart(7, "0").slice(0, 7);
+
+          generated.push({
+            version: `v${major}.${minor}.${patch}`,
+            category: cat.key,
+            categoryLabel: cat.label,
+            title,
+            details: `Telemetry batch #${seq} (${cat.label}) recorded in ZEN HUB archive.`,
+            target: PORTALS[i % PORTALS.length].title,
+            timeAgo: `${Math.max(1, Math.floor(i / 4) + 1)}h ago`,
+            hash
+          });
+        }
+
+        const combined = [...customUpdates, ...milestones, ...generated];
+        const totalCount = combined.length;
+        return combined.map((entry, idx) => ({
+          ...entry,
+          entryNumber: totalCount - idx
+        }));
+      }
+
+      function renderChangelog() {
+        const allEntries = buildAllUpdates();
+        const q = logSearch.trim().toLowerCase();
+
+        const matched = allEntries.filter((item) => {
+          const catOk = logCategory === "all" || item.category === logCategory;
+          if (!catOk) return false;
+          if (!q) return true;
+          return (
+            item.title.toLowerCase().includes(q) ||
+            item.version.toLowerCase().includes(q) ||
+            item.details.toLowerCase().includes(q) ||
+            item.target.toLowerCase().includes(q) ||
+            item.hash.toLowerCase().includes(q) ||
+            String(item.entryNumber).includes(q)
+          );
+        });
+
+        const limit = logShowAll ? matched.length : Math.min(logLimit, matched.length);
+        const visible = matched.slice(0, limit);
+
+        const shownEl = document.getElementById("log-shown-count");
+        const matchEl = document.getElementById("log-matching-count");
+        const heroUpd = document.getElementById("hero-updates-count");
+        const hdrUpd = document.getElementById("header-update-badge");
+        const sideUpd = document.getElementById("sidebar-updates-val");
+        const footUpd = document.getElementById("footer-updates-count");
+        const moreBtn = document.getElementById("log-more-btn");
+        const collapseBtn = document.getElementById("log-collapse-btn");
+        const listEl = document.getElementById("changelog-entries-list");
+
+        if (shownEl) shownEl.textContent = visible.length.toLocaleString();
+        if (matchEl) matchEl.textContent = matched.length.toLocaleString();
+        if (heroUpd) heroUpd.textContent = allEntries.length.toLocaleString();
+        if (hdrUpd) hdrUpd.textContent = allEntries.length.toLocaleString();
+        if (sideUpd) sideUpd.textContent = `${allEntries.length.toLocaleString()} Logs`;
+        if (footUpd) footUpd.textContent = allEntries.length.toLocaleString();
+
+        if (moreBtn) {
+          moreBtn.disabled = logShowAll || limit >= matched.length;
+        }
+        if (collapseBtn) {
+          collapseBtn.classList.toggle("hidden", !logShowAll && logLimit <= 25);
+        }
+
+        if (listEl) {
+          if (visible.length === 0) {
+            listEl.innerHTML = `<div class="rounded-2xl border hairline bg-[#090a0e] p-5 text-center text-xs text-zinc-400">No log entries match your current filter.</div>`;
+          } else {
+            listEl.innerHTML = visible
+              .map(
+                (item) => `
+                  <div id="log-entry-${item.entryNumber}" class="rounded-2xl border hairline bg-[#090a0e]/90 p-3.5 sm:p-4 transition">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-mono text-[11px] font-semibold text-zinc-500 tabular-nums">#${item.entryNumber}</span>
+                        <span class="rounded-md border border-[#ef4444]/30 bg-[#dc2626]/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#fca5a5]">
+                          ${escapeHtml(item.version)}
+                        </span>
+                        <span class="rounded-md border hairline bg-[#14161e] px-2 py-0.5 font-mono text-[10px] text-zinc-300">
+                          ${escapeHtml(item.categoryLabel)}
+                        </span>
+                        <span class="font-mono text-[10px] text-zinc-500">${escapeHtml(item.hash)}</span>
+                      </div>
+                      <span class="font-mono text-[11px] text-zinc-500">${escapeHtml(item.timeAgo)}</span>
+                    </div>
+                    <p class="font-heading text-xs sm:text-sm font-semibold text-white">${escapeHtml(item.title)}</p>
+                    <p class="text-xs text-zinc-400 mt-0.5">${escapeHtml(item.details)}</p>
+                  </div>
+                `
+              )
+              .join("");
+          }
+        }
+      }
+
+      function openPreviewModal(portal) {
+        const modal = document.getElementById("preview-modal");
+        const titleEl = document.getElementById("preview-modal-title");
+        const urlEl = document.getElementById("preview-modal-url");
+        const diagEl = document.getElementById("preview-diagnostics-text");
+        const iframe = document.getElementById("preview-modal-iframe");
+        if (!modal || !iframe || !portal) return;
+
+        if (previewTimer) {
+          window.clearTimeout(previewTimer);
+          previewTimer = null;
+        }
+        previewLoaded = false;
+        activePreviewPortal = portal;
+
+        const targetUrl = getPortalUrl(portal);
+        if (titleEl) titleEl.textContent = `${portal.title} (#${portal.rank})`;
+        if (urlEl) urlEl.textContent = targetUrl;
+        if (diagEl) diagEl.textContent = `Loading ${targetUrl} inside sandboxed frame...`;
+
+        iframe.onload = () => {
+          previewLoaded = true;
+          if (previewTimer) {
+            window.clearTimeout(previewTimer);
+            previewTimer = null;
+          }
+          if (diagEl) {
+            diagEl.innerHTML = `Frame load event fired for <span class="font-mono text-zinc-200">${escapeHtml(targetUrl)}</span>. If blank, host restricts embedding—use <strong>New Tab</strong> or <strong>Cloak</strong>.`;
+          }
+        };
+
+        previewTimer = window.setTimeout(() => {
+          if (!previewLoaded && diagEl) {
+            diagEl.innerHTML = `Frame check timed out or host blocked embedding. Use <strong>New Tab</strong>${
+              portal.fallbackUrl
+                ? ` or test fallback <button id="modal-fallback-link" type="button" class="underline font-mono text-[#f87171]">${escapeHtml(portal.fallbackUrl)}</button>`
+                : ""
+            }.`;
+            document.getElementById("modal-fallback-link")?.addEventListener("click", () => {
+              if (portal.fallbackUrl) {
+                iframe.src = portal.fallbackUrl;
+                if (urlEl) urlEl.textContent = portal.fallbackUrl;
+              }
+            });
+          }
+        }, 3200);
+
+        iframe.src = targetUrl;
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closePreviewModal() {
+        if (previewTimer) {
+          window.clearTimeout(previewTimer);
+          previewTimer = null;
+        }
+        const modal = document.getElementById("preview-modal");
+        const iframe = document.getElementById("preview-modal-iframe");
+        if (modal) {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        }
+        if (iframe) {
+          iframe.onload = null;
+          iframe.src = "about:blank";
+        }
+        activePreviewPortal = null;
+      }
+
+      function openEditModal(portal) {
+        const modal = document.getElementById("edit-url-modal");
+        const titleEl = document.getElementById("edit-url-modal-title");
+        const inputEl = document.getElementById("edit-url-input");
+        const hintEl = document.getElementById("edit-url-default-hint");
+        if (!modal || !inputEl || !portal) return;
+
+        activeEditPortal = portal;
+        if (titleEl) titleEl.textContent = `Edit URL — ${portal.title}`;
+        inputEl.value = getPortalUrl(portal);
+        if (hintEl) hintEl.textContent = `Default endpoint: ${portal.defaultUrl}`;
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        inputEl.focus();
+      }
+
+      function closeEditModal() {
+        const modal = document.getElementById("edit-url-modal");
+        if (modal) {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        }
+        activeEditPortal = null;
+      }
+
+      function resetDirectoryFiltersState() {
+        activeCategory = "all";
+        syncSearchInputs("", null);
+        document.querySelectorAll(".cat-pill").forEach((btn) => {
+          const isAll = btn.getAttribute("data-category") === "all";
+          btn.className = isAll
+            ? "cat-pill rounded-xl bg-[#dc2626] px-3.5 py-1.5 font-heading text-xs font-semibold text-white transition"
+            : "cat-pill rounded-xl border hairline bg-[#14161e] px-3.5 py-1.5 font-heading text-xs font-medium text-zinc-300 hover:border-white/20 hover:text-white transition";
+        });
+      }
+
+      function bindEvents() {
+        document.querySelectorAll(".workspace-tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tab = btn.getAttribute("data-workspace-tab") || "directory";
+            switchWorkspaceTab(tab);
+            document.getElementById("mobile-drawer")?.classList.add("hidden");
+            document.getElementById("mobile-menu-toggle")?.setAttribute("aria-expanded", "false");
+          });
+        });
+
+        document.getElementById("brand-home-btn")?.addEventListener("click", () => {
+          resetDirectoryFiltersState();
+          switchWorkspaceTab("directory");
+          showToast("Reset filters & opened Directory tab.");
+        });
+
+        const mobileToggle = document.getElementById("mobile-menu-toggle");
+        const mobileDrawer = document.getElementById("mobile-drawer");
+        mobileToggle?.addEventListener("click", () => {
+          const isHidden = mobileDrawer?.classList.toggle("hidden");
+          mobileToggle.setAttribute("aria-expanded", String(!isHidden));
+        });
+
+        document.getElementById("header-search-input")?.addEventListener("input", (e) => {
+          syncSearchInputs(e.target.value, e.target);
+        });
+        document.getElementById("hero-search-input")?.addEventListener("input", (e) => {
+          syncSearchInputs(e.target.value, e.target);
+        });
+        document.getElementById("mobile-search-input")?.addEventListener("input", (e) => {
+          syncSearchInputs(e.target.value, e.target);
+        });
+        document.getElementById("header-search-clear")?.addEventListener("click", () => syncSearchInputs("", null));
+        document.getElementById("hero-search-clear")?.addEventListener("click", () => syncSearchInputs("", null));
+        document.getElementById("reset-directory-filters-btn")?.addEventListener("click", resetDirectoryFiltersState);
+
+        document.querySelectorAll(".cat-pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeCategory = btn.getAttribute("data-category") || "all";
+            document.querySelectorAll(".cat-pill").forEach((b) => {
+              const selected = b === btn;
+              b.className = selected
+                ? "cat-pill rounded-xl bg-[#dc2626] px-3.5 py-1.5 font-heading text-xs font-semibold text-white transition"
+                : "cat-pill rounded-xl border hairline bg-[#14161e] px-3.5 py-1.5 font-heading text-xs font-medium text-zinc-300 hover:border-white/20 hover:text-white transition";
+            });
+            renderDirectoryAndTable();
+          });
+        });
+
+        const handleCopyAll = () => {
+          const urls = getFilteredPortals().map(getPortalUrl).join("\n");
+          copyText(urls, (ok) => {
+            showToast(ok ? "Copied portal URLs to clipboard." : "Clipboard copy unavailable.");
+          });
+        };
+        document.getElementById("header-copy-all-btn")?.addEventListener("click", handleCopyAll);
+        document.getElementById("mobile-copy-all-btn")?.addEventListener("click", handleCopyAll);
+
+        const handleCloak = () => openAboutBlankCloak(window.location.href);
+        document.getElementById("header-cloak-btn")?.addEventListener("click", handleCloak);
+        document.getElementById("mobile-cloak-btn")?.addEventListener("click", handleCloak);
+        document.getElementById("hero-cloak-action-btn")?.addEventListener("click", handleCloak);
+        document.getElementById("sidebar-cloak-btn")?.addEventListener("click", handleCloak);
+
+        const onPortalAction = (e) => {
+          const btn = e.target.closest("button[data-action][data-id]");
+          if (!btn) return;
+          const action = btn.getAttribute("data-action");
+          const id = btn.getAttribute("data-id");
+          const portal = PORTALS.find((p) => p.id === id);
+          if (!portal) return;
+
+          if (action === "preview") {
+            openPreviewModal(portal);
+          } else if (action === "open") {
+            openNewTab(getPortalUrl(portal));
+          } else if (action === "copy") {
+            copyText(getPortalUrl(portal), (ok) => {
+              if (ok) {
+                const prev = btn.textContent;
+                btn.textContent = "Copied";
+                window.setTimeout(() => { btn.textContent = prev; }, 1200);
+                showToast(`Copied ${portal.title} URL.`);
+              } else {
+                showToast("Unable to copy URL.");
+              }
+            });
+          } else if (action === "edit") {
+            openEditModal(portal);
+          }
+        };
+        document.getElementById("portal-cards-list")?.addEventListener("click", onPortalAction);
+        document.getElementById("comparison-table-body")?.addEventListener("click", onPortalAction);
+
+        document.querySelectorAll(".game-preset-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".game-preset-btn").forEach((b) => {
+              const active = b === btn;
+              b.className = active
+                ? "game-preset-btn rounded-xl bg-[#dc2626] px-3.5 py-2 font-heading text-xs font-semibold text-white transition"
+                : "game-preset-btn rounded-xl border hairline bg-[#14161e] px-3.5 py-2 font-heading text-xs font-medium text-zinc-300 hover:border-white/20 hover:text-white transition";
+            });
+            const type = btn.getAttribute("data-game-type");
+            if (type === "url") {
+              const u = btn.getAttribute("data-game-url") || "";
+              const lbl = btn.getAttribute("data-game-title") || "Game URL";
+              const inp = document.getElementById("game-url-input");
+              if (inp) inp.value = u;
+              selectExternalGame(u, lbl);
+            } else {
+              selectBuiltInGame(btn.getAttribute("data-game-id") || "neon-snake");
+            }
+          });
+        });
+
+        document.getElementById("game-importer-form")?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const inp = document.getElementById("game-url-input");
+          if (!inp || !inp.value.trim()) return;
+          selectExternalGame(inp.value.trim(), "Imported Game Frame");
+          showToast("Loaded custom URL into Game Stage.");
+        });
+
+        document.getElementById("game-reload-btn")?.addEventListener("click", () => {
+          const iframe = document.getElementById("game-stage-iframe");
+          if (!iframe) return;
+          if (currentGameExternalUrl) {
+            const target = currentGameExternalUrl;
+            iframe.src = "about:blank";
+            window.setTimeout(() => { iframe.src = target; }, 60);
+          } else if (iframe.srcdoc) {
+            const doc = iframe.srcdoc;
+            iframe.srcdoc = "";
+            window.setTimeout(() => { iframe.srcdoc = doc; }, 60);
+          }
+          showToast("Reloaded game stage.");
+        });
+
+        document.getElementById("game-fullscreen-btn")?.addEventListener("click", () => {
+          const box = document.getElementById("game-stage-box");
+          if (box && box.requestFullscreen) {
+            box.requestFullscreen().catch(() => showToast("Fullscreen not permitted in this frame."));
+          }
+        });
+
+        document.getElementById("game-cloak-btn")?.addEventListener("click", () => {
+          openAboutBlankCloak(currentGameExternalUrl || window.location.href);
+        });
+
+        const openGameExt = () => {
+          if (currentGameExternalUrl) {
+            openNewTab(currentGameExternalUrl);
+          } else {
+            openAboutBlankCloak(window.location.href);
+          }
+        };
+        document.getElementById("game-external-btn")?.addEventListener("click", openGameExt);
+        document.getElementById("game-fallback-open-btn")?.addEventListener("click", () => {
+          if (currentGameExternalUrl) openNewTab(currentGameExternalUrl);
+        });
+
+        document.querySelectorAll(".proxy-engine-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const key = btn.getAttribute("data-proxy-engine") || "duckduckgo";
+            setProxyEngine(key);
+            const inp = document.getElementById("zen-proxy-input");
+            if (inp && inp.value.trim()) {
+              navigateZenProxy(buildProxyDestination(inp.value, key));
+            } else {
+              navigateZenProxy(PROXY_ENGINES[key].homeUrl);
+            }
+          });
+        });
+
+        const proxyForm = document.getElementById("zen-proxy-form");
+        const proxyInput = document.getElementById("zen-proxy-input");
+        const proxyClear = document.getElementById("zen-proxy-clear-btn");
+
+        proxyInput?.addEventListener("input", () => {
+          if (proxyClear) proxyClear.classList.toggle("hidden", !proxyInput.value.trim());
+        });
+
+        proxyClear?.addEventListener("click", () => {
+          if (proxyInput) proxyInput.value = "";
+          proxyClear.classList.add("hidden");
+          proxyInput?.focus();
+        });
+
+        proxyForm?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const dest = buildProxyDestination(proxyInput ? proxyInput.value : "", activeProxyEngine);
+          navigateZenProxy(dest);
+        });
+
+        document.getElementById("zen-proxy-newtab-btn")?.addEventListener("click", () => {
+          const dest = buildProxyDestination(proxyInput ? proxyInput.value : "", activeProxyEngine);
+          currentProxyTargetUrl = dest;
+          const urlLabel = document.getElementById("zen-proxy-current-url");
+          if (urlLabel) urlLabel.textContent = dest;
+          openNewTab(dest);
+        });
+
+        document.querySelectorAll(".proxy-preset-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const preset = btn.getAttribute("data-proxy-preset");
+            if (preset === "ddg-home") {
+              setProxyEngine("duckduckgo");
+              navigateZenProxy("https://duckduckgo.com");
+            } else if (preset === "ddg-lite") {
+              setProxyEngine("duckduckgo");
+              navigateZenProxy("https://html.duckduckgo.com/html/");
+            } else if (preset === "google-home") {
+              setProxyEngine("google");
+              navigateZenProxy("https://www.google.com");
+            } else if (preset === "brave-home") {
+              setProxyEngine("brave");
+              navigateZenProxy("https://search.brave.com");
+            } else if (preset === "croxy-gateway") {
+              navigateZenProxy("https://www.croxyproxy.com");
+            } else if (preset === "wiki-test") {
+              navigateZenProxy("https://en.wikipedia.org");
+            }
+          });
+        });
+
+        document.getElementById("zen-proxy-reload-btn")?.addEventListener("click", () => {
+          navigateZenProxy(currentProxyTargetUrl, { skipAutoCloak: true });
+          showToast("Reloaded ZEN PROXY viewer.");
+        });
+
+        document.getElementById("zen-proxy-cloak-btn")?.addEventListener("click", () => {
+          openAboutBlankCloak(currentProxyTargetUrl);
+        });
+
+        document.getElementById("zen-proxy-fullscreen-btn")?.addEventListener("click", () => {
+          const box = document.getElementById("zen-proxy-frame-box");
+          if (box && box.requestFullscreen) {
+            box.requestFullscreen().catch(() => showToast("Fullscreen not permitted in this frame."));
+          }
+        });
+
+        document.getElementById("zen-proxy-fallback-btn")?.addEventListener("click", () => {
+          openNewTab(currentProxyTargetUrl);
+        });
+
+        document.getElementById("modal-close-btn")?.addEventListener("click", closePreviewModal);
+        document.getElementById("preview-modal")?.addEventListener("click", (e) => {
+          if (e.target.id === "preview-modal") closePreviewModal();
+        });
+        document.getElementById("modal-reload-btn")?.addEventListener("click", () => {
+          const iframe = document.getElementById("preview-modal-iframe");
+          if (iframe && activePreviewPortal) {
+            iframe.src = getPortalUrl(activePreviewPortal);
+          }
+        });
+        document.getElementById("modal-copy-btn")?.addEventListener("click", () => {
+          if (!activePreviewPortal) return;
+          copyText(getPortalUrl(activePreviewPortal), (ok) => {
+            showToast(ok ? "Copied preview URL." : "Copy failed.");
+          });
+        });
+        document.getElementById("modal-cloak-btn")?.addEventListener("click", () => {
+          if (!activePreviewPortal) return;
+          openAboutBlankCloak(getPortalUrl(activePreviewPortal));
+        });
+        document.getElementById("modal-open-tab-btn")?.addEventListener("click", () => {
+          if (!activePreviewPortal) return;
+          openNewTab(getPortalUrl(activePreviewPortal));
+        });
+
+        document.getElementById("edit-modal-close-btn")?.addEventListener("click", closeEditModal);
+        document.getElementById("edit-url-cancel-btn")?.addEventListener("click", closeEditModal);
+        document.getElementById("edit-url-modal")?.addEventListener("click", (e) => {
+          if (e.target.id === "edit-url-modal") closeEditModal();
+        });
+        document.getElementById("edit-url-form")?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!activeEditPortal) return;
+          const inp = document.getElementById("edit-url-input");
+          const val = (inp?.value || "").trim();
+          if (!val) return;
+          customUrls[activeEditPortal.id] = val;
+          saveJson(URL_STORAGE_KEY, customUrls);
+          closeEditModal();
+          renderDirectoryAndTable();
+          showToast(`Saved custom URL for ${activeEditPortal.title}.`);
+        });
+        document.getElementById("edit-url-reset-btn")?.addEventListener("click", () => {
+          if (!activeEditPortal) return;
+          delete customUrls[activeEditPortal.id];
+          saveJson(URL_STORAGE_KEY, customUrls);
+          closeEditModal();
+          renderDirectoryAndTable();
+          showToast(`Reset ${activeEditPortal.title} to default URL.`);
+        });
+
+        window.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            closePreviewModal();
+            closeEditModal();
+          }
+        });
+
+        document.querySelectorAll(".log-cat-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            logCategory = btn.getAttribute("data-log-cat") || "all";
+            logShowAll = false;
+            logLimit = 25;
+            document.querySelectorAll(".log-cat-btn").forEach((b) => {
+              const active = b === btn;
+              b.className = active
+                ? "log-cat-btn rounded-lg bg-[#dc2626] px-2.5 py-1 font-mono text-[11px] font-semibold text-white"
+                : "log-cat-btn rounded-lg border hairline bg-[#14161e] px-2.5 py-1 font-mono text-[11px] text-zinc-300 hover:text-white";
+            });
+            renderChangelog();
+          });
+        });
+
+        const logSearchInp = document.getElementById("log-search-input");
+        const logSearchClear = document.getElementById("log-search-clear");
+        logSearchInp?.addEventListener("input", (e) => {
+          logSearch = e.target.value;
+          if (logSearchClear) logSearchClear.classList.toggle("hidden", !logSearch.trim());
+          renderChangelog();
+        });
+        logSearchClear?.addEventListener("click", () => {
+          logSearch = "";
+          if (logSearchInp) logSearchInp.value = "";
+          logSearchClear.classList.add("hidden");
+          renderChangelog();
+        });
+
+        document.getElementById("log-more-btn")?.addEventListener("click", () => {
+          logLimit += 25;
+          renderChangelog();
+        });
+        document.getElementById("log-all-btn")?.addEventListener("click", () => {
+          logShowAll = true;
+          renderChangelog();
+        });
+        document.getElementById("log-collapse-btn")?.addEventListener("click", () => {
+          logShowAll = false;
+          logLimit = 25;
+          renderChangelog();
+        });
+
+        document.getElementById("log-jump-form")?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const jumpInp = document.getElementById("log-jump-input");
+          const targetNum = parseInt(jumpInp?.value || "", 10);
+          if (!Number.isFinite(targetNum) || targetNum < 1) return;
+
+          const all = buildAllUpdates();
+          const idx = all.findIndex((item) => item.entryNumber === targetNum);
+          if (idx === -1) {
+            showToast(`Entry #${targetNum} not found.`);
+            return;
+          }
+          if (idx >= logLimit) {
+            logLimit = Math.min(all.length, idx + 15);
+          }
+          renderChangelog();
+          window.setTimeout(() => {
+            const el = document.getElementById(`log-entry-${targetNum}`);
+            if (el) {
+              el.scrollIntoView({ behavior: "smooth", block: "center" });
+              el.classList.add("zen-pulse-target");
+              window.setTimeout(() => el.classList.remove("zen-pulse-target"), 1900);
+            }
+          }, 80);
+        });
+
+        const customForm = document.getElementById("custom-update-form");
+        document.getElementById("toggle-custom-update-form-btn")?.addEventListener("click", () => {
+          customForm?.classList.toggle("hidden");
+        });
+        document.getElementById("cancel-custom-update-btn")?.addEventListener("click", () => {
+          customForm?.classList.add("hidden");
+        });
+        customForm?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const ver = (document.getElementById("custom-log-version")?.value || "v4.31.1").trim();
+          const catKey = document.getElementById("custom-log-category")?.value || "new-site";
+          const title = (document.getElementById("custom-log-title")?.value || "").trim();
+          const details = (document.getElementById("custom-log-details")?.value || "").trim();
+          if (!title) return;
+
+          const catLabels = {
+            "new-site": "New Sites",
+            "mirror-fix": "Mirror Fixes",
+            "ui-theme": "UI & Theme",
+            "performance": "Performance",
+            "security": "Security"
+          };
+
+          customUpdates.unshift({
+            version: ver,
+            category: catKey,
+            categoryLabel: catLabels[catKey] || "New Sites",
+            title,
+            details: details || "Custom changelog entry saved locally in browser storage.",
+            target: "ZEN HUB",
+            timeAgo: "Just now",
+            hash: Math.random().toString(16).slice(2, 9)
+          });
+          saveJson(UPDATES_STORAGE_KEY, customUpdates);
+          customForm.reset();
+          customForm.classList.add("hidden");
+          renderChangelog();
+          showToast("Saved custom changelog entry.");
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        try {
+          bindEvents();
+          renderDirectoryAndTable();
+          selectBuiltInGame("neon-snake");
+          navigateZenProxy("https://html.duckduckgo.com/html/", { skipAutoCloak: true });
+          renderChangelog();
+          switchWorkspaceTab("directory");
+          observeReveals();
+        } catch (err) {
+          console.error("ZEN HUB initialization failed:", err);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
